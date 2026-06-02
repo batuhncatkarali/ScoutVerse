@@ -37,3 +37,4 @@ data/frontend/vercel.json.i
 data/package.json.i
 data/package-lock.json.i
 data/frontend/src/api.js.i
+data/frontend/src/components/Footer.jsx.i

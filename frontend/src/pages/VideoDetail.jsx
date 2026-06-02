@@ -18,7 +18,7 @@ function VideoDetail() {
         setVideo(res.data);
       })
       .catch(err => {
-        console.error("Video detayları çekilemedi:", err);
+        console.error("Video details not found: ", err);
         if (err.response?.status === 401) {
           alert("Unauthorized access or session expired. Please login again.");
         }

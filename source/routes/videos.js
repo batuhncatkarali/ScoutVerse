@@ -6,7 +6,6 @@ const cloudinary = require('cloudinary').v2; // Yeni
 const Video = require('../models/Video');
 const auth = require('../middleware/auth'); 
 
-// Cloudinary Yapılandırması (Buraya Dashboard'daki bilgilerini yaz)
 cloudinary.config({
   cloud_name: 'dranu9qid',
   api_key: '398584253298791',
@@ -33,7 +32,7 @@ router.post('/upload', auth, upload.single('video'), async (req, res) => {
 
   
     if (!req.file) {
-        return res.status(400).json({ message: "Video dosyası seçilmedi." });
+        return res.status(400).json({ message: "Video file not selected." });
     }
 
     const newVideo = new Video({
