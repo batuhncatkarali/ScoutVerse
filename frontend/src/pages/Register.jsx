@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import API from '../api';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +10,7 @@ const Register = () => {
     role: 'scout'
   });
   const [file, setFile] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
   
   const navigate = useNavigate();
   const { username, email, password, role } = formData;
@@ -24,7 +25,22 @@ const Register = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    
+    if (submitting) return;
+
+    if (password.length < 6) {
+      alert('Password must be at least 6 characters.');
+      return;
+    }
+    if (!file) {
+      alert('Please upload a verification document.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Document must be smaller than 5 MB.');
+      return;
+    }
+
+    setSubmitting(true);
     const data = new FormData();
     data.append('username', username);
     data.append('email', email);
@@ -32,17 +48,15 @@ const Register = () => {
     data.append('role', role);
     data.append('document', file);
     try {
-      const res = await axios.post('https://scoutverse-zkbd.onrender.com/api/auth/register', data, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
-      
+      await API.post('/auth/register', data);
+
       alert('Registration Successful! Your document is being reviewed.');
       navigate('/login');
     } catch (err) {
       console.error(err.response?.data);
-      alert(err.response?.data?.message || 'Registration failed.');
+      alert(err.response?.data?.message || 'Registration failed. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -75,20 +89,21 @@ const Register = () => {
             <label className="block text-sm font-bold text-gray-400 mb-2 ml-1">Verification Document (License/ID)</label>
             <input 
               type="file" 
+              accept=".pdf,.jpg,.jpeg,.png,.webp"
               onChange={onFileChange} 
               className="w-full bg-[#030712] border-2 border-dashed border-gray-800 rounded-2xl px-5 py-6 text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-[#34d399] file:text-black hover:file:bg-[#10b981] cursor-pointer" 
               required 
             />
-            <p className="text-[10px] text-gray-600 mt-2 ml-1">* Please upload a valid document to verify your professional status.</p>
+            <p className="text-[10px] text-gray-600 mt-2 ml-1">* Upload a PDF or image (max 5 MB) to verify your professional status. It is stored privately.</p>
           </div>
 
           <div>
             <label className="block text-sm font-bold text-gray-400 mb-2 ml-1">Password</label>
-            <input type="password" name="password" value={password} onChange={onChange} className="w-full bg-[#030712] border border-gray-800 rounded-2xl px-5 py-4 text-white focus:border-[#34d399] outline-none transition-all" placeholder="••••••••" required />
+            <input type="password" name="password" value={password} onChange={onChange} className="w-full bg-[#030712] border border-gray-800 rounded-2xl px-5 py-4 text-white focus:border-[#34d399] outline-none transition-all" placeholder="At least 6 characters" minLength={6} required />
           </div>
 
-          <button type="submit" className="w-full bg-[#34d399] text-black font-black py-4 rounded-2xl hover:bg-[#10b981] transition-all shadow-lg mt-4 cursor-pointer">
-            Create Account
+          <button type="submit" disabled={submitting} className="w-full bg-[#34d399] text-black font-black py-4 rounded-2xl hover:bg-[#10b981] transition-all shadow-lg mt-4 cursor-pointer disabled:opacity-60 disabled:cursor-wait">
+            {submitting ? 'Creating account…' : 'Create Account'}
           </button>
         </form>
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import axios from 'axios';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import API from '../api';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -8,7 +8,7 @@ const Login = () => {
     password: ''
   });
   
-  const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
   const { email, password } = formData;
 
   const onChange = (e) => {
@@ -17,17 +17,20 @@ const Login = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    console.log("🚀 Attempting login...");
-    
+    if (submitting) return;
+    setSubmitting(true);
+
     try {
-      const res = await axios.post('https://scoutverse-zkbd.onrender.com/api/auth/login', formData);
+      const res = await API.post('/auth/login', formData);
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('role', res.data.user.role);
       alert('Login Successful! Welcome back.');
       window.location.href = "/";
     } catch (err) {
       console.error("❌ Login Error:", err.response?.data);
-      alert(err.response?.data?.message || 'Invalid Credentials.');
+      alert(err.response?.data?.message || 'Could not reach the server. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -66,9 +69,10 @@ const Login = () => {
 
           <button 
             type="submit" 
-            className="w-full bg-[#34d399] text-black font-black py-4 rounded-2xl hover:bg-[#10b981] transition-all shadow-lg mt-4 cursor-pointer"
+            disabled={submitting}
+            className="w-full bg-[#34d399] text-black font-black py-4 rounded-2xl hover:bg-[#10b981] transition-all shadow-lg mt-4 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
           >
-            Login
+            {submitting ? 'Logging in…' : 'Login'}
           </button>
         </form>
 

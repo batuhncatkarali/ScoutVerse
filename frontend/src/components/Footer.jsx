@@ -1,6 +1,15 @@
 import React from 'react';
 
+// Hesap adreslerinizi buraya yazın. Boş bırakılan bağlantı gösterilmez.
+const SOCIAL_LINKS = [
+  { name: 'Instagram', href: '' },
+  { name: 'Twitter', href: '' },
+  { name: 'LinkedIn', href: '' },
+];
+
 const Footer = () => {
+  const socials = SOCIAL_LINKS.filter((s) => s.href);
+
   return (
     <footer className="bg-black text-gray-400 py-8 border-t border-gray-800 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,15 +34,18 @@ const Footer = () => {
             </ul>
           </div>
 
-          {}
-          <div>
-            <h3 className="text-white font-bold mb-3 uppercase tracking-widest text-xs">Follow</h3>
-            <div className="flex justify-center md:justify-start space-x-6">
-              <a href="#" className="hover:text-white transition-colors">Instagram</a>
-              <a href="#" className="hover:text-white transition-colors">Twitter</a>
-              <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+          {socials.length > 0 && (
+            <div>
+              <h3 className="text-white font-bold mb-3 uppercase tracking-widest text-xs">Follow</h3>
+              <div className="flex justify-center md:justify-start space-x-6">
+                {socials.map((s) => (
+                  <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                    {s.name}
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
         </div>
 

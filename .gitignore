@@ -1,0 +1,13 @@
+node_modules/
+dist/
+
+# Gizli bilgiler: asla GitHub'a gönderilmemeli
+.env
+.env.*
+!.env.example
+
+# Eski yerel yüklemeler (kişisel belgeler ve test videoları)
+source/uploads/
+
+.vscode/
+.idea/

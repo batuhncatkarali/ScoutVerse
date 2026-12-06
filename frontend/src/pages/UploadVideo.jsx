@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import API from '../api';
 
 const UploadVideo = () => {
   const [formData, setFormData] = useState({
@@ -11,19 +11,25 @@ const UploadVideo = () => {
   });
   
   const [selectedFile, setSelectedFile] = useState(null);
+  const [progress, setProgress] = useState(null);
   
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
+    if (progress !== null) return;
     if (!selectedFile) {
       alert("Please select a video file!");
       return;
     }
+    if (selectedFile.size > 100 * 1024 * 1024) {
+      alert("Video must be smaller than 100 MB.");
+      return;
+    }
 
+    setProgress(0);
     try {
-      const token = localStorage.getItem('token'); 
 
       const data = new FormData();
       data.append('player', formData.player);
@@ -32,10 +38,10 @@ const UploadVideo = () => {
       data.append('description', formData.description);
       data.append('video', selectedFile);
 
-      await axios.post('https://scoutverse-zkbd.onrender.com/api/videos/upload', data, {
-        headers: { 
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'multipart/form-data'
+      await API.post('/videos/upload', data, {
+        timeout: 0, // büyük videolar uzun sürebilir
+        onUploadProgress: (e) => {
+          if (e.total) setProgress(Math.round((e.loaded / e.total) * 100));
         }
       });
 
@@ -44,12 +50,22 @@ const UploadVideo = () => {
     } catch (err) {
       console.error("Upload error details:", err.response?.data);
       alert('❌ Upload failed: ' + (err.response?.data?.message || 'Server Error'));
+      setProgress(null);
     }
   };
 
+  if (localStorage.getItem('role') !== 'club') {
+    return (
+      <div style={{ padding: '2rem', color: 'white', textAlign: 'center' }}>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>Only club accounts can upload videos.</h2>
+        <button onClick={() => navigate('/login')} style={{ ...buttonStyle, padding: '0.8rem 1.5rem' }}>Login as a club</button>
+      </div>
+    );
+  }
+
   return (
     <div className="upload-container" style={{ padding: '2rem', color: 'white', backgroundColor: '#0f172a', minHeight: '100vh' }}>
-      <h2 style={{ color: '#2ecc71', marginBottom: '1.5rem' }}>Add New Future Star (Local Upload)</h2>
+      <h2 style={{ color: '#2ecc71', marginBottom: '1.5rem' }}>Add New Future Star</h2>
       
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', maxWidth: '600px' }}>
         
@@ -111,8 +127,16 @@ const UploadVideo = () => {
           />
         </div>
 
-        <button type="submit" style={buttonStyle}>
-          Upload to ScoutVerse (+)
+        <button
+          type="submit"
+          disabled={progress !== null}
+          style={{ ...buttonStyle, opacity: progress !== null ? 0.6 : 1, cursor: progress !== null ? 'wait' : 'pointer' }}
+        >
+          {progress === null
+            ? 'Upload to ScoutVerse (+)'
+            : progress < 100
+              ? `Uploading… ${progress}%`
+              : 'Processing video…'}
         </button>
       </form>
     </div>

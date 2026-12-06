@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
-import axios from 'axios'
-import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom'
+import { useState, useEffect, useCallback } from 'react'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+import API from './api'
 import Register from './pages/Register'
 import Login from './pages/Login'
 import VideoDetail from './pages/VideoDetail'
@@ -10,6 +10,8 @@ import Footer from './components/Footer';
 function App() {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [slowServer, setSlowServer] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
   const token = localStorage.getItem('token');
@@ -23,17 +25,39 @@ function App() {
     window.location.href = "/";
   };
 
-  useEffect(() => {
-    axios.get('https://scoutverse-zkbd.onrender.com/api/videos/all')
+  const loadVideos = useCallback(() => {
+    setLoading(true);
+    setLoadError('');
+    setSlowServer(false);
+    // Sunucu uykudan uyanıyorsa kullanıcıya bilgi ver.
+    const slowTimer = setTimeout(() => setSlowServer(true), 4000);
+
+    API.get('/videos/all')
       .then(response => {
-        setVideos(response.data);
-        setLoading(false);
+        setVideos(Array.isArray(response.data) ? response.data : []);
       })
       .catch(error => {
         console.error("Error fetching videos:", error);
+        setLoadError("We couldn't reach the server. Please try again.");
+      })
+      .finally(() => {
+        clearTimeout(slowTimer);
         setLoading(false);
       });
   }, []);
+
+  useEffect(() => {
+    loadVideos();
+  }, [loadVideos]);
+
+  const term = searchTerm.trim().toLowerCase();
+  const filteredVideos = videos.filter((video) => {
+    if (!term) return true;
+    const player = video.player ? video.player.toLowerCase() : "";
+    const title = video.title ? video.title.toLowerCase() : "";
+    const category = video.category ? video.category.toLowerCase() : "";
+    return player.includes(term) || title.includes(term) || category.includes(term);
+  });
 
   return (
     <Router>
@@ -109,15 +133,35 @@ function App() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {videos.length > 0 ? (
-                    videos
-                    .filter((video) => {
-                      const term = searchTerm.toLowerCase();
-                      const player = video.player ? video.player.toLowerCase() : "";
-                      const title = video.title ? video.title.toLowerCase() : "";
-                      return player.includes(term) || title.includes(term);
-                    })
-                    .map((video) => (
+                  {loading ? (
+                    <>
+                      {[0, 1, 2].map((i) => (
+                        <div key={i} className="bg-gray-900/40 border border-gray-800 rounded-2xl p-1 animate-pulse">
+                          <div className="aspect-video bg-gray-800/60 rounded-xl mb-4"></div>
+                          <div className="px-3 pb-3 space-y-3">
+                            <div className="h-4 bg-gray-800 rounded w-2/3"></div>
+                            <div className="h-3 bg-gray-800 rounded w-1/2"></div>
+                          </div>
+                        </div>
+                      ))}
+                      {slowServer && (
+                        <p className="col-span-full text-center text-gray-500 text-sm">
+                          Waking up the server, this can take up to a minute…
+                        </p>
+                      )}
+                    </>
+                  ) : loadError ? (
+                    <div className="col-span-full border-2 border-dashed border-red-900/60 rounded-[2rem] flex flex-col items-center justify-center h-[350px] text-gray-500 bg-gray-900/10 gap-4">
+                      <p className="text-xl font-bold text-gray-400">{loadError}</p>
+                      <button
+                        onClick={loadVideos}
+                        className="bg-[#059669] text-white px-6 py-2 rounded-full font-bold hover:bg-[#10b981] transition-all cursor-pointer"
+                      >
+                        Try again
+                      </button>
+                    </div>
+                  ) : filteredVideos.length > 0 ? (
+                    filteredVideos.map((video) => (
                       <Link 
                         to={isLoggedIn ? `/video/${video._id}` : "/login"} 
                         key={video._id} 
@@ -135,7 +179,8 @@ function App() {
                             {video.thumbnail ? (
                               <img 
                                 src={video.thumbnail} 
-                                alt={video.title} 
+                                alt={video.title || video.player} 
+                                loading="lazy" 
                                 className={`w-full h-full object-cover rounded-xl transition-all ${!isLoggedIn ? 'blur-md' : ''}`} 
                               />
                             ) : (
@@ -156,8 +201,11 @@ function App() {
 
                           <div className="px-3 pb-3">
                             <h3 className="text-lg font-bold text-white mb-1 group-hover:text-[#34d399] transition-colors">
-                              {video.title}
+                              {video.title || video.player}
                             </h3>
+                            {video.title && (
+                              <p className="text-gray-400 text-sm mb-1">{video.player}</p>
+                            )}
                             <p className="text-gray-500 text-sm mb-4 line-clamp-1">
                               {isLoggedIn ? video.description : "Login to view scout notes and analysis..."}
                             </p>
@@ -176,7 +224,9 @@ function App() {
                     ))
                   ) : (
                     <div className="col-span-full border-2 border-dashed border-gray-800 rounded-[2rem] flex flex-col items-center justify-center h-[350px] text-gray-600 bg-gray-900/10">
-                      <p className="text-xl font-bold text-gray-500">No videos found yet</p>
+                      <p className="text-xl font-bold text-gray-500">
+                        {videos.length > 0 ? `No results for "${searchTerm}"` : "No videos found yet"}
+                      </p>
                     </div>
                   )}
                 </div>
