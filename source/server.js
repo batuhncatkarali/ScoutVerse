@@ -1,4 +1,4 @@
-// .env dosyası, ortam değişkenlerini kullanan dosyalar yüklenmeden ÖNCE okunmalı.
+// Load .env BEFORE requiring any file that reads environment variables.
 require('dotenv').config();
 
 const express = require('express');
@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const multer = require('multer');
 
-// Eksik ayar varsa sunucu sessizce yanlış çalışmasın, açıkça hata versin.
+// Fail fast with a clear message if a required setting is missing.
 const REQUIRED_ENV = [
   'MONGO_URI',
   'JWT_SECRET',
@@ -35,12 +35,12 @@ app.get('/', (req, res) => {
   res.send('ScoutVerse API is running smoothly...');
 });
 
-// Render ve uptime servisleri için hafif bir sağlık kontrolü.
+// Lightweight health check for Render and uptime monitors.
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, db: mongoose.connection.readyState === 1 });
 });
 
-// Dosya yükleme ve diğer beklenmeyen hatalar için JSON cevap.
+// Return JSON for upload errors and any other unexpected errors.
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
     const message = err.code === 'LIMIT_FILE_SIZE' ? 'File is too large.' : err.message;

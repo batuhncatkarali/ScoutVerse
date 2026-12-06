@@ -11,8 +11,8 @@ const ALLOWED_ROLES = ['scout', 'club'];
 const ALLOWED_DOC_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Doğrulama belgeleri kişisel veridir: Cloudinary'de "authenticated" (gizli) olarak saklanır,
-// herkese açık bir adresleri olmaz. Render'ın silinen diskinde de tutulmaz.
+// Verification documents are personal data: store them on Cloudinary as "authenticated"
+// (private) assets with no public URL, instead of on Render's ephemeral disk.
 const documentStorage = new CloudinaryStorage({
   cloudinary,
   params: {
@@ -68,7 +68,7 @@ router.post('/register', uploadDocument.single('document'), async (req, res) => 
       email,
       password: hashedPassword,
       role,
-      // Cloudinary'deki gizli dosyanın kimliği (public_id). Gerektiğinde imzalı link üretilebilir.
+      // public_id of the private file on Cloudinary. A signed URL can be generated when needed.
       document: req.file.filename,
     });
 
@@ -88,7 +88,7 @@ router.post('/login', async (req, res) => {
     const { password } = req.body;
 
     const user = await User.findOne({ email });
-    // Aynı mesaj: hangi e-postaların kayıtlı olduğu dışarıdan anlaşılmasın.
+    // Same message for both cases so nobody can tell which emails are registered.
     if (!user || !(await bcrypt.compare(password || '', user.password))) {
       return res.status(400).json({ message: 'Invalid email or password.' });
     }

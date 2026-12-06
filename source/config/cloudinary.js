@@ -1,4 +1,4 @@
-// Cloudinary ayarları tek yerde. Gizli bilgiler koddan değil ortam değişkenlerinden okunur.
+// Single Cloudinary config. Credentials come from environment variables, never from code.
 const cloudinary = require('cloudinary').v2;
 
 cloudinary.config({

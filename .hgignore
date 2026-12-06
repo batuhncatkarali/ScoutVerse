@@ -3,3 +3,10 @@ frontend/node_modules/**
 node_modules/**
 dist/**
 .vscode/**
+
+# Secrets: never commit these
+.env
+source/.env
+
+# Uploaded personal documents and test videos
+source/uploads/**

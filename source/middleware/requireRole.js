@@ -1,4 +1,4 @@
-// auth middleware'inden SONRA kullanılır: router.post('/x', auth, requireRole('club'), ...)
+// Use AFTER the auth middleware: router.post('/x', auth, requireRole('club'), ...)
 module.exports = function requireRole(...roles) {
   return (req, res, next) => {
     if (!req.user || !roles.includes(req.user.role)) {

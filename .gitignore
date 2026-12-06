@@ -1,12 +1,12 @@
 node_modules/
 dist/
 
-# Gizli bilgiler: asla GitHub'a gönderilmemeli
+# Secrets: never push these to GitHub
 .env
 .env.*
 !.env.example
 
-# Eski yerel yüklemeler (kişisel belgeler ve test videoları)
+# Old local uploads (personal documents and test videos)
 source/uploads/
 
 .vscode/

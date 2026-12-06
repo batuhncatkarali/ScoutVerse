@@ -39,7 +39,7 @@ const UploadVideo = () => {
       data.append('video', selectedFile);
 
       await API.post('/videos/upload', data, {
-        timeout: 0, // büyük videolar uzun sürebilir
+        timeout: 0, // large videos can take a while
         onUploadProgress: (e) => {
           if (e.total) setProgress(Math.round((e.loaded / e.total) * 100));
         }

@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Hesap adreslerinizi buraya yazın. Boş bırakılan bağlantı gösterilmez.
+// Add your profile URLs here. Links left empty are not shown.
 const SOCIAL_LINKS = [
   { name: 'Instagram', href: '' },
   { name: 'Twitter', href: '' },

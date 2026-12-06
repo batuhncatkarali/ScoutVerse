@@ -1,25 +1,25 @@
 import axios from 'axios';
 
-// Adres Vercel'de VITE_API_URL ortam değişkeniyle değiştirilebilir.
-// Yerelde backend'i denemek için frontend/.env.local içine:
+// The API address can be overridden with the VITE_API_URL environment variable on Vercel.
+// To use a local backend, put this in frontend/.env.local:
 //   VITE_API_URL=http://localhost:5000/api
-// Adres "/api" ile bitse de bitmese de doğru çalışır.
+// Works whether or not the address ends with "/api".
 const rawUrl = (import.meta.env.VITE_API_URL || 'https://scoutverse-zkbd.onrender.com').replace(/\/+$/, '');
 const baseURL = rawUrl.endsWith('/api') ? rawUrl : `${rawUrl}/api`;
 
 const API = axios.create({
   baseURL,
-  timeout: 90000, // Render uykudan uyanırken ilk istek 30-60 sn sürebilir
+  timeout: 90000, // The first request can take 30-60s while Render wakes up
 });
 
-// Giriş yapılmışsa her isteğe token otomatik eklenir.
+// Attach the token to every request when logged in.
 API.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-// Oturum süresi dolduysa (401) kullanıcıyı çıkış yapmış say.
+// Treat the user as logged out when the session has expired (401).
 API.interceptors.response.use(
   (res) => res,
   (err) => {

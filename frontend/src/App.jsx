@@ -29,7 +29,7 @@ function App() {
     setLoading(true);
     setLoadError('');
     setSlowServer(false);
-    // Sunucu uykudan uyanıyorsa kullanıcıya bilgi ver.
+    // Let the user know if the server is waking up.
     const slowTimer = setTimeout(() => setSlowServer(true), 4000);
 
     API.get('/videos/all')

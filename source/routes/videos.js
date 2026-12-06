@@ -21,7 +21,7 @@ const upload = multer({
   limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB
 });
 
-// Cloudinary videonun bir karesinden otomatik küçük resim üretir.
+// Cloudinary generates a thumbnail from a frame of the video.
 function thumbnailFor(publicId) {
   return cloudinary.url(publicId, {
     resource_type: 'video',
@@ -30,7 +30,7 @@ function thumbnailFor(publicId) {
   });
 }
 
-// Sadece kulüp hesapları video yükleyebilir (arayüzde butonu gizlemek yetmez).
+// Only club accounts can upload (hiding the button in the UI is not enough).
 router.post('/upload', auth, requireRole('club'), upload.single('video'), async (req, res) => {
   try {
     const { title, player, category, description } = req.body;
@@ -64,7 +64,7 @@ router.post('/upload', auth, requireRole('club'), upload.single('video'), async 
   }
 });
 
-// Herkese açık akış. Video adresi burada verilmez: izlemek için giriş gerekir.
+// Public feed. The video URL is left out: watching requires login.
 router.get('/all', async (req, res) => {
   try {
     const videos = await Video.find()
