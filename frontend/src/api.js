@@ -31,4 +31,7 @@ API.interceptors.response.use(
   }
 );
 
+// Server address without "/api", used for the Socket.IO chat connection.
+export const API_ORIGIN = baseURL.replace(/\/api$/, '');
+
 export default API;

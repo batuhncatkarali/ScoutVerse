@@ -5,6 +5,7 @@ import Register from './pages/Register'
 import Login from './pages/Login'
 import VideoDetail from './pages/VideoDetail'
 import UploadVideo from './pages/UploadVideo';
+import ScoutChat from './pages/ScoutChat';
 import Footer from './components/Footer';
 
 function App() {
@@ -87,6 +88,14 @@ function App() {
             <div className="flex gap-4 shrink-0">
               {isLoggedIn ? (
                 <>
+                  {userRole === 'scout' && (
+                    <Link
+                      to="/chat"
+                      className="border border-[#34d399] text-[#34d399] px-5 py-2 rounded-full font-bold hover:bg-[#34d399] hover:text-black transition-all cursor-pointer"
+                    >
+                      Scout Chat
+                    </Link>
+                  )}
                   <span className="text-gray-400 self-center font-medium italic capitalize hidden md:block">
                     Welcome Back, {userRole}!
                   </span>
@@ -114,6 +123,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/upload" element={<UploadVideo />} />
+            <Route path="/chat" element={<ScoutChat />} />
 
             <Route path="/" element={
               <main className="max-w-6xl mx-auto">

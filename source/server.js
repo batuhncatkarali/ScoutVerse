@@ -1,10 +1,12 @@
 // Load .env BEFORE requiring any file that reads environment variables.
 require('dotenv').config();
 
+const http = require('http');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const multer = require('multer');
+const { Server } = require('socket.io');
 
 // Fail fast with a clear message if a required setting is missing.
 const REQUIRED_ENV = [
@@ -22,6 +24,8 @@ if (missing.length) {
 
 const authRoutes = require('./routes/auth.js');
 const videoRoutes = require('./routes/videos.js');
+const chatRoutes = require('./routes/chat.js');
+const setupChat = require('./socket/chat.js');
 
 const app = express();
 
@@ -30,6 +34,7 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/videos', videoRoutes);
+app.use('/api/chat', chatRoutes);
 
 app.get('/', (req, res) => {
   res.send('ScoutVerse API is running smoothly...');
@@ -58,7 +63,12 @@ mongoose
   .then(() => console.log('✅ DATABASE CONNECTED SUCCESSFULLY!'))
   .catch((err) => console.error('❌ CONNECTION ERROR:', err.message));
 
+// Socket.IO shares the same HTTP server (and port) as Express.
+const server = http.createServer(app);
+const io = new Server(server, { cors: { origin: '*' } });
+setupChat(io);
+
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`🚀 Server is running on port ${PORT}`);
 });
