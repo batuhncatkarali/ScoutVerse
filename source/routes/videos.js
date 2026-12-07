@@ -30,6 +30,15 @@ function thumbnailFor(publicId) {
   });
 }
 
+// Builds a thumbnail URL from an existing Cloudinary video URL
+// (used for videos uploaded before thumbnails were generated).
+function thumbnailFromVideoUrl(videoUrl) {
+  if (!videoUrl || !videoUrl.includes('/video/upload/')) return undefined;
+  return videoUrl
+    .replace('/video/upload/', '/video/upload/so_2,w_640,h_360,c_fill/')
+    .replace(/\.[a-z0-9]+$/i, '.jpg');
+}
+
 // Only club accounts can upload (hiding the button in the UI is not enough).
 router.post('/upload', auth, requireRole('club'), upload.single('video'), async (req, res) => {
   try {
@@ -68,10 +77,15 @@ router.post('/upload', auth, requireRole('club'), upload.single('video'), async 
 router.get('/all', async (req, res) => {
   try {
     const videos = await Video.find()
-      .select('-videoUrl')
       .sort({ uploadDate: -1 })
-      .limit(100);
-    res.json(videos);
+      .limit(100)
+      .lean();
+
+    const feed = videos.map(({ videoUrl, ...video }) => ({
+      ...video,
+      thumbnail: video.thumbnail || thumbnailFromVideoUrl(videoUrl),
+    }));
+    res.json(feed);
   } catch (err) {
     console.error('Feed Error:', err.message);
     res.status(500).json({ message: 'Could not load videos.' });

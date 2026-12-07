@@ -183,30 +183,40 @@ function App() {
                         }}
                       >
                         <div className={`bg-gray-900/40 border border-gray-800 rounded-2xl overflow-hidden p-1 h-full transition-all 
-                          ${isLoggedIn ? 'hover:border-[#34d399]' : 'opacity-60'}`}>
+                          ${isLoggedIn ? 'hover:border-[#34d399]' : 'opacity-80'}`}>
                           
-                          <div className="aspect-video bg-black rounded-xl flex items-center justify-center relative mb-4">
+                          <div className="aspect-video bg-black rounded-xl relative mb-4 overflow-hidden">
                             {video.thumbnail ? (
                               <img 
                                 src={video.thumbnail} 
                                 alt={video.title || video.player} 
                                 loading="lazy" 
-                                className={`w-full h-full object-cover rounded-xl transition-all ${!isLoggedIn ? 'blur-md' : ''}`} 
+                                className={`w-full h-full object-cover transition-transform duration-300 ${isLoggedIn ? 'group-hover:scale-105' : 'blur-md scale-110'}`} 
                               />
                             ) : (
-                              <span className="text-[#34d399] font-mono text-xs z-10 opacity-70">
-                                {isLoggedIn ? "VIEW ANALYSIS" : "LOCKED"}
-                              </span>
+                              isLoggedIn && (
+                                <div className="w-full h-full flex items-center justify-center">
+                                  <span className="text-[#34d399] font-mono text-xs opacity-70">VIEW ANALYSIS</span>
+                                </div>
+                              )
                             )}
 
-                            {!isLoggedIn && (
-                              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 rounded-xl">
-                                <span className="text-3xl mb-2">🔒</span>
-                                <span className="text-[10px] font-black uppercase tracking-widest text-white">Member Only</span>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+
+                            {isLoggedIn ? (
+                              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span className="w-14 h-14 rounded-full bg-[#34d399]/90 flex items-center justify-center shadow-lg">
+                                  <span className="ml-1 w-0 h-0 border-y-[10px] border-y-transparent border-l-[16px] border-l-black"></span>
+                                </span>
+                              </div>
+                            ) : (
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <span className="flex items-center gap-2 bg-black/70 border border-gray-700 rounded-full px-4 py-2">
+                                  <span className="text-base">🔒</span>
+                                  <span className="text-[10px] font-black uppercase tracking-widest text-white">Member Only</span>
+                                </span>
                               </div>
                             )}
-                            
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:from-black/40 transition-all"></div>
                           </div>
 
                           <div className="px-3 pb-3">
