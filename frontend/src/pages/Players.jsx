@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../api';
 import { POSITIONS, ageFrom, initials } from '../playerUtils';
+import FavoriteButton, { isScout } from '../components/FavoriteButton';
 
 const Players = () => {
   const [players, setPlayers] = useState([]);
@@ -11,6 +12,18 @@ const Players = () => {
   const [error, setError] = useState('');
 
   const isClub = !!localStorage.getItem('token') && localStorage.getItem('role') === 'club';
+  const [savedIds, setSavedIds] = useState([]);
+
+  // Scouts: which players are already in the shortlist (for the stars).
+  useEffect(() => {
+    if (!isScout()) return;
+    API.get('/favorites/ids')
+      .then((res) => setSavedIds(res.data))
+      .catch(() => {});
+  }, []);
+
+  const setSaved = (playerId, saved) =>
+    setSavedIds((ids) => (saved ? [...ids, playerId] : ids.filter((x) => x !== playerId)));
 
   // Wait briefly after typing before asking the server.
   useEffect(() => {
@@ -81,7 +94,7 @@ const Players = () => {
                 <div className="w-14 h-14 shrink-0 rounded-full bg-[#059669]/20 border border-[#34d399]/40 flex items-center justify-center text-[#34d399] font-black text-lg">
                   {initials(player.name)}
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <h3 className="text-lg font-bold text-white truncate group-hover:text-[#34d399] transition-colors">
                     {player.name}
                   </h3>
@@ -93,6 +106,12 @@ const Players = () => {
                     {player.videoCount} {player.videoCount === 1 ? 'video' : 'videos'}
                   </p>
                 </div>
+                <FavoriteButton
+                  compact
+                  playerId={player._id}
+                  saved={savedIds.includes(player._id)}
+                  onChange={(saved) => setSaved(player._id, saved)}
+                />
               </Link>
             );
           })}

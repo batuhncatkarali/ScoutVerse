@@ -14,6 +14,7 @@ import ClubLayout from './pages/club/ClubLayout';
 import ClubOverview from './pages/club/ClubOverview';
 import MyPlayers from './pages/club/MyPlayers';
 import MyVideos from './pages/club/MyVideos';
+import Shortlist from './pages/Shortlist';
 
 // Old addresses now live in the Club Panel.
 const RedirectToClubUpload = () => <Navigate to={`/club/upload${useLocation().search}`} replace />;
@@ -112,6 +113,11 @@ function App() {
                     </Link>
                   )}
                   {userRole === 'scout' && (
+                    <Link to="/shortlist" className="text-gray-300 hover:text-yellow-400 font-bold transition-all">
+                      ★ Shortlist
+                    </Link>
+                  )}
+                  {userRole === 'scout' && (
                     <Link
                       to="/chat"
                       className="border border-[#34d399] text-[#34d399] px-5 py-2 rounded-full font-bold hover:bg-[#34d399] hover:text-black transition-all cursor-pointer"
@@ -147,6 +153,7 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/upload" element={<RedirectToClubUpload />} />
             <Route path="/chat" element={<ScoutChat />} />
+            <Route path="/shortlist" element={<Shortlist />} />
             <Route path="/players" element={<Players />} />
             <Route path="/players/new" element={<Navigate to="/club/players/new" replace />} />
             <Route path="/players/:id" element={<PlayerProfile />} />

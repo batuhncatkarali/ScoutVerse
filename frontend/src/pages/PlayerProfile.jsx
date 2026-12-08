@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import API from '../api';
 import VideoCard from '../components/VideoCard';
+import FavoriteButton, { isScout } from '../components/FavoriteButton';
 import { ageFrom, initials, canEditPlayer } from '../playerUtils';
 
 const Stat = ({ label, value }) => (
@@ -15,7 +16,16 @@ const PlayerProfile = () => {
   const { id } = useParams();
   const [player, setPlayer] = useState(null);
   const [error, setError] = useState('');
+  const [saved, setSaved] = useState(false);
   const isLoggedIn = !!localStorage.getItem('token');
+
+  // Scouts: is this player already in the shortlist?
+  useEffect(() => {
+    if (!isScout()) return;
+    API.get('/favorites/ids')
+      .then((res) => setSaved(res.data.includes(id)))
+      .catch(() => {});
+  }, [id]);
 
   useEffect(() => {
     setPlayer(null);
@@ -62,6 +72,7 @@ const PlayerProfile = () => {
             </h1>
             {player.currentClub && <p className="text-gray-400 mt-1">{player.currentClub}</p>}
           </div>
+          <FavoriteButton playerId={player._id} saved={saved} onChange={setSaved} />
           {canEditPlayer(player) && (
             <Link
               to={`/club/players/${player._id}/edit`}

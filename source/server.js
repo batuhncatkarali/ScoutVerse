@@ -26,6 +26,7 @@ const authRoutes = require('./routes/auth.js');
 const videoRoutes = require('./routes/videos.js');
 const chatRoutes = require('./routes/chat.js');
 const playerRoutes = require('./routes/players.js');
+const favoriteRoutes = require('./routes/favorites.js');
 const linkVideosToPlayers = require('./utils/linkVideosToPlayers.js');
 const setupChat = require('./socket/chat.js');
 
@@ -38,6 +39,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/videos', videoRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/players', playerRoutes);
+app.use('/api/favorites', favoriteRoutes);
 
 app.get('/', (req, res) => {
   res.send('ScoutVerse API is running smoothly...');
