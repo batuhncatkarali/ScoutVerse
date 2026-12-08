@@ -15,9 +15,15 @@ const videoSchema = new mongoose.Schema({
   thumbnail: { 
     type: String 
   }, 
+  // Player name, kept for display and for videos uploaded before player profiles.
   player: { 
     type: String, 
     required: true 
+  }, 
+  playerRef: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'Player',
+    index: true
   }, 
   category: { 
     type: String 

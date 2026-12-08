@@ -6,6 +6,10 @@ import Login from './pages/Login'
 import VideoDetail from './pages/VideoDetail'
 import UploadVideo from './pages/UploadVideo';
 import ScoutChat from './pages/ScoutChat';
+import Players from './pages/Players';
+import PlayerProfile from './pages/PlayerProfile';
+import PlayerForm from './pages/PlayerForm';
+import VideoCard from './components/VideoCard';
 import Footer from './components/Footer';
 
 function App() {
@@ -85,7 +89,10 @@ function App() {
               <span className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40">🔍</span>
             </div>
 
-            <div className="flex gap-4 shrink-0">
+            <div className="flex gap-4 shrink-0 items-center">
+              <Link to="/players" className="text-gray-300 hover:text-[#34d399] font-bold transition-all">
+                Players
+              </Link>
               {isLoggedIn ? (
                 <>
                   {userRole === 'scout' && (
@@ -124,6 +131,10 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/upload" element={<UploadVideo />} />
             <Route path="/chat" element={<ScoutChat />} />
+            <Route path="/players" element={<Players />} />
+            <Route path="/players/new" element={<PlayerForm />} />
+            <Route path="/players/:id" element={<PlayerProfile />} />
+            <Route path="/players/:id/edit" element={<PlayerForm />} />
 
             <Route path="/" element={
               <main className="max-w-6xl mx-auto">
@@ -172,75 +183,7 @@ function App() {
                     </div>
                   ) : filteredVideos.length > 0 ? (
                     filteredVideos.map((video) => (
-                      <Link 
-                        to={isLoggedIn ? `/video/${video._id}` : "/login"} 
-                        key={video._id} 
-                        className={`block group ${!isLoggedIn ? 'cursor-not-allowed' : ''}`}
-                        onClick={(e) => {
-                          if(!isLoggedIn) {
-                            alert("Access Denied: Please login to watch player performances!");
-                          }
-                        }}
-                      >
-                        <div className={`bg-gray-900/40 border border-gray-800 rounded-2xl overflow-hidden p-1 h-full transition-all 
-                          ${isLoggedIn ? 'hover:border-[#34d399]' : 'opacity-80'}`}>
-                          
-                          <div className="aspect-video bg-black rounded-xl relative mb-4 overflow-hidden">
-                            {video.thumbnail ? (
-                              <img 
-                                src={video.thumbnail} 
-                                alt={video.title || video.player} 
-                                loading="lazy" 
-                                className={`w-full h-full object-cover transition-transform duration-300 ${isLoggedIn ? 'group-hover:scale-105' : 'blur-md scale-110'}`} 
-                              />
-                            ) : (
-                              isLoggedIn && (
-                                <div className="w-full h-full flex items-center justify-center">
-                                  <span className="text-[#34d399] font-mono text-xs opacity-70">VIEW ANALYSIS</span>
-                                </div>
-                              )
-                            )}
-
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
-
-                            {isLoggedIn ? (
-                              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span className="w-14 h-14 rounded-full bg-[#34d399]/90 flex items-center justify-center shadow-lg">
-                                  <span className="ml-1 w-0 h-0 border-y-[10px] border-y-transparent border-l-[16px] border-l-black"></span>
-                                </span>
-                              </div>
-                            ) : (
-                              <div className="absolute inset-0 flex items-center justify-center">
-                                <span className="flex items-center gap-2 bg-black/70 border border-gray-700 rounded-full px-4 py-2">
-                                  <span className="text-base">🔒</span>
-                                  <span className="text-[10px] font-black uppercase tracking-widest text-white">Member Only</span>
-                                </span>
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="px-3 pb-3">
-                            <h3 className="text-lg font-bold text-white mb-1 group-hover:text-[#34d399] transition-colors">
-                              {video.title || video.player}
-                            </h3>
-                            {video.title && (
-                              <p className="text-gray-400 text-sm mb-1">{video.player}</p>
-                            )}
-                            <p className="text-gray-500 text-sm mb-4 line-clamp-1">
-                              {isLoggedIn ? video.description : "Login to view scout notes and analysis..."}
-                            </p>
-                            
-                            <div className="flex justify-between items-center border-t border-gray-800 pt-3">
-                              <span className="text-[#34d399] text-xs font-bold uppercase tracking-wider">
-                                {video.category}
-                              </span>
-                              <span className="text-gray-600 text-[10px]">
-                                {new Date(video.uploadDate).toLocaleDateString()}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </Link>
+                      <VideoCard key={video._id} video={video} isLoggedIn={isLoggedIn} />
                     ))
                   ) : (
                     <div className="col-span-full border-2 border-dashed border-gray-800 rounded-[2rem] flex flex-col items-center justify-center h-[350px] text-gray-600 bg-gray-900/10">

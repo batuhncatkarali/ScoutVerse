@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import API from '../api';
+import { ageFrom } from '../playerUtils';
 
 function VideoDetail() {
   const { id } = useParams();
@@ -75,9 +76,32 @@ function VideoDetail() {
             <span className="text-gray-500 text-xs">Uploaded by {video.uploader.username}</span>
           )}
         </div>
-        <h1 className="text-4xl md:text-6xl font-black text-white italic uppercase tracking-tighter break-words">
-          {video.player}
-        </h1>
+        {video.playerRef?._id ? (
+          <Link to={`/players/${video.playerRef._id}`} className="group inline-block">
+            <h1 className="text-4xl md:text-6xl font-black text-white italic uppercase tracking-tighter break-words group-hover:text-[#34d399] transition-colors">
+              {video.playerRef.name || video.player}
+            </h1>
+          </Link>
+        ) : (
+          <h1 className="text-4xl md:text-6xl font-black text-white italic uppercase tracking-tighter break-words">
+            {video.player}
+          </h1>
+        )}
+        {video.playerRef?._id && (
+          <p className="text-gray-400 mt-2">
+            {[
+              video.playerRef.position,
+              ageFrom(video.playerRef.birthDate) !== null && `${ageFrom(video.playerRef.birthDate)} yrs`,
+              video.playerRef.currentClub,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+            {' '}
+            <Link to={`/players/${video.playerRef._id}`} className="text-[#34d399] hover:underline ml-2">
+              View profile →
+            </Link>
+          </p>
+        )}
         {video.title && <p className="text-gray-400 text-lg mt-2">{video.title}</p>}
         <div className="mt-6 p-8 bg-black/40 rounded-2xl border border-gray-800">
           <h3 className="text-[#34d399] font-bold uppercase tracking-widest mb-4">Tactical Analysis</h3>

@@ -1,1 +1,1 @@
-"Security fixes and loading states"
+Add scout chat, thumbnails and security improvements

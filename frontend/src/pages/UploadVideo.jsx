@@ -1,24 +1,48 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import API from '../api';
 
 const UploadVideo = () => {
+  const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({
     title: '',
-    player: '',
+    playerId: searchParams.get('player') || '',
     category: '',
     description: ''
   });
   
+  const [players, setPlayers] = useState([]);
   const [selectedFile, setSelectedFile] = useState(null);
   const [progress, setProgress] = useState(null);
   
   const navigate = useNavigate();
 
+  // Load players for the dropdown. A player chosen on the "Add Player" page is preselected.
+  useEffect(() => {
+    API.get('/players')
+      .then((res) => {
+        setPlayers(res.data);
+        const chosen = res.data.find((p) => p._id === searchParams.get('player'));
+        if (chosen?.position) setFormData((f) => ({ ...f, category: f.category || chosen.position }));
+      })
+      .catch(() => alert('Could not load players. Please refresh the page.'));
+  }, [searchParams]);
+
+  const onPlayerChange = (e) => {
+    const playerId = e.target.value;
+    const player = players.find((p) => p._id === playerId);
+    // Use the player's position as the default category.
+    setFormData({ ...formData, playerId, category: player?.position || formData.category });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (progress !== null) return;
+    if (!formData.playerId) {
+      alert("Please select a player!");
+      return;
+    }
     if (!selectedFile) {
       alert("Please select a video file!");
       return;
@@ -32,7 +56,7 @@ const UploadVideo = () => {
     try {
 
       const data = new FormData();
-      data.append('player', formData.player);
+      data.append('playerId', formData.playerId);
       data.append('title', formData.title);
       data.append('category', formData.category);
       data.append('description', formData.description);
@@ -45,8 +69,8 @@ const UploadVideo = () => {
         }
       });
 
-      alert('✅ Player successfully uploaded to the system!');
-      navigate('/'); 
+      alert('✅ Video successfully uploaded to the system!');
+      navigate(`/players/${formData.playerId}`); 
     } catch (err) {
       console.error("Upload error details:", err.response?.data);
       alert('❌ Upload failed: ' + (err.response?.data?.message || 'Server Error'));
@@ -70,14 +94,18 @@ const UploadVideo = () => {
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', maxWidth: '600px' }}>
         
         <div style={fieldStyle}>
-          <label>Player Name</label>
-          <input 
-            type="text" 
-            placeholder="e.g. Arda Güler" 
-            onChange={(e) => setFormData({...formData, player: e.target.value})}
-            required 
-            style={inputStyle}
-          />
+          <label>Player</label>
+          <select value={formData.playerId} onChange={onPlayerChange} required style={inputStyle}>
+            <option value="">Select a player</option>
+            {players.map((p) => (
+              <option key={p._id} value={p._id}>
+                {p.name}{p.position ? ` (${p.position})` : ''}
+              </option>
+            ))}
+          </select>
+          <Link to="/players/new?return=upload" style={{ color: '#34d399', fontSize: '0.85rem' }}>
+            Player not in the list? Add a new player →
+          </Link>
         </div>
 
         <div style={fieldStyle}>
@@ -106,6 +134,7 @@ const UploadVideo = () => {
         <div style={fieldStyle}>
           <label>Position / Category</label>
           <select 
+            value={formData.category}
             onChange={(e) => setFormData({...formData, category: e.target.value})}
             style={inputStyle}
             required
