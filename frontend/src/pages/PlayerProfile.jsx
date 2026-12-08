@@ -64,7 +64,7 @@ const PlayerProfile = () => {
           </div>
           {canEditPlayer(player) && (
             <Link
-              to={`/players/${player._id}/edit`}
+              to={`/club/players/${player._id}/edit`}
               className="border border-gray-700 text-gray-300 px-5 py-2 rounded-full font-bold hover:border-[#34d399] hover:text-[#34d399] transition-all"
             >
               Edit Profile

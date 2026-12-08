@@ -34,10 +34,10 @@ const Players = () => {
         </div>
         {isClub && (
           <Link
-            to="/players/new"
-            className="bg-white text-black px-6 py-3 rounded-xl font-bold hover:bg-[#34d399] hover:text-white transition-all shadow-lg"
+            to="/club/players"
+            className="border border-gray-700 text-gray-300 px-6 py-3 rounded-xl font-bold hover:border-[#34d399] hover:text-[#34d399] transition-all"
           >
-            Add Player (+)
+            Manage my players →
           </Link>
         )}
       </div>

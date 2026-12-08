@@ -28,6 +28,9 @@ const videoSchema = new mongoose.Schema({
   category: { 
     type: String 
   }, 
+  cloudinaryId: { 
+    type: String 
+  }, 
   uploader: { 
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'User' 

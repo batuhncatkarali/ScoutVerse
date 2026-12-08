@@ -90,6 +90,29 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/players/mine — players the logged-in club can manage
+// (its own players and older players without an owner).
+router.get('/mine', auth, requireRole('club'), async (req, res) => {
+  try {
+    const players = await Player.find({
+      $or: [{ createdBy: req.user.id }, { createdBy: { $exists: false } }, { createdBy: null }],
+    })
+      .sort({ name: 1 })
+      .lean();
+
+    const counts = await Video.aggregate([
+      { $match: { playerRef: { $in: players.map((p) => p._id) } } },
+      { $group: { _id: '$playerRef', count: { $sum: 1 } } },
+    ]);
+    const countById = Object.fromEntries(counts.map((c) => [String(c._id), c.count]));
+
+    res.json(players.map((p) => ({ ...p, videoCount: countById[String(p._id)] || 0, isLegacy: !p.createdBy })));
+  } catch (err) {
+    console.error('My players error:', err.message);
+    res.status(500).json({ message: 'Could not load your players.' });
+  }
+});
+
 // GET /api/players/:id — public profile with the player's videos (without video URLs).
 router.get('/:id', async (req, res) => {
   try {

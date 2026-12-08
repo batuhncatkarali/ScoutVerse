@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useParams, useLocation } from 'react-router-dom'
 import API from './api'
 import Register from './pages/Register'
 import Login from './pages/Login'
@@ -10,6 +10,14 @@ import Players from './pages/Players';
 import PlayerProfile from './pages/PlayerProfile';
 import PlayerForm from './pages/PlayerForm';
 import VideoCard from './components/VideoCard';
+import ClubLayout from './pages/club/ClubLayout';
+import ClubOverview from './pages/club/ClubOverview';
+import MyPlayers from './pages/club/MyPlayers';
+import MyVideos from './pages/club/MyVideos';
+
+// Old addresses now live in the Club Panel.
+const RedirectToClubUpload = () => <Navigate to={`/club/upload${useLocation().search}`} replace />;
+const RedirectToClubPlayerEdit = () => <Navigate to={`/club/players/${useParams().id}/edit`} replace />;
 import Footer from './components/Footer';
 
 function App() {
@@ -95,6 +103,14 @@ function App() {
               </Link>
               {isLoggedIn ? (
                 <>
+                  {userRole === 'club' && (
+                    <Link
+                      to="/club"
+                      className="border border-[#34d399] text-[#34d399] px-5 py-2 rounded-full font-bold hover:bg-[#34d399] hover:text-black transition-all cursor-pointer"
+                    >
+                      Club Panel
+                    </Link>
+                  )}
                   {userRole === 'scout' && (
                     <Link
                       to="/chat"
@@ -129,12 +145,21 @@ function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/upload" element={<UploadVideo />} />
+            <Route path="/upload" element={<RedirectToClubUpload />} />
             <Route path="/chat" element={<ScoutChat />} />
             <Route path="/players" element={<Players />} />
-            <Route path="/players/new" element={<PlayerForm />} />
+            <Route path="/players/new" element={<Navigate to="/club/players/new" replace />} />
             <Route path="/players/:id" element={<PlayerProfile />} />
-            <Route path="/players/:id/edit" element={<PlayerForm />} />
+            <Route path="/players/:id/edit" element={<RedirectToClubPlayerEdit />} />
+
+            <Route path="/club" element={<ClubLayout />}>
+              <Route index element={<ClubOverview />} />
+              <Route path="players" element={<MyPlayers />} />
+              <Route path="players/new" element={<PlayerForm />} />
+              <Route path="players/:id/edit" element={<PlayerForm />} />
+              <Route path="upload" element={<UploadVideo />} />
+              <Route path="videos" element={<MyVideos />} />
+            </Route>
 
             <Route path="/" element={
               <main className="max-w-6xl mx-auto">
@@ -144,13 +169,6 @@ function App() {
                     <p className="text-gray-500 mt-2 text-lg">Discover the future stars of football.</p>
                   </div>
 
-                  {isLoggedIn && userRole === 'club' && (
-                    <Link to="/upload">
-                      <button className="bg-white text-black px-6 py-3 rounded-xl font-bold hover:bg-[#34d399] hover:text-white transition-all shadow-lg cursor-pointer">
-                        Upload Video (+)
-                      </button>
-                    </Link>
-                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

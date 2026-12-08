@@ -6,7 +6,7 @@ const cloudinary = require('../config/cloudinary');
 const mongoose = require('mongoose');
 const Video = require('../models/Video');
 const Player = require('../models/Player');
-const { toPublicVideo } = require('../utils/videoFeed');
+const { toPublicVideo, publicIdFromVideoUrl, canManageVideo } = require('../utils/videoFeed');
 const auth = require('../middleware/auth');
 const requireRole = require('../middleware/requireRole');
 
@@ -56,6 +56,7 @@ router.post('/upload', auth, requireRole('club'), upload.single('video'), async 
       category: category || player.position,
       description,
       videoUrl: req.file.path,
+      cloudinaryId: req.file.filename,
       thumbnail: thumbnailFor(req.file.filename),
       uploader: req.user.id,
       uploadDate: new Date(),
@@ -84,6 +85,95 @@ router.get('/all', async (req, res) => {
   } catch (err) {
     console.error('Feed Error:', err.message);
     res.status(500).json({ message: 'Could not load videos.' });
+  }
+});
+
+// Videos the logged-in club can manage (its own uploads and older videos without an uploader).
+router.get('/mine', auth, requireRole('club'), async (req, res) => {
+  try {
+    const videos = await Video.find({
+      $or: [{ uploader: req.user.id }, { uploader: { $exists: false } }, { uploader: null }],
+    })
+      .sort({ uploadDate: -1 })
+      .lean();
+
+    res.json(videos.map((v) => ({ ...toPublicVideo(v), isLegacy: !v.uploader })));
+  } catch (err) {
+    console.error('My videos error:', err.message);
+    res.status(500).json({ message: 'Could not load your videos.' });
+  }
+});
+
+// Finds a video and checks that the logged-in club may change it.
+async function findManageableVideo(req, res) {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    res.status(404).json({ message: 'Video not found.' });
+    return null;
+  }
+  const video = await Video.findById(req.params.id);
+  if (!video) {
+    res.status(404).json({ message: 'Video not found.' });
+    return null;
+  }
+  if (!canManageVideo(video, req.user)) {
+    res.status(403).json({ message: 'You can only change videos your club uploaded.' });
+    return null;
+  }
+  return video;
+}
+
+// Edit title, description and category.
+router.put('/:id', auth, requireRole('club'), async (req, res) => {
+  try {
+    const video = await findManageableVideo(req, res);
+    if (!video) return;
+
+    const title = typeof req.body.title === 'string' ? req.body.title.trim() : '';
+    const description = typeof req.body.description === 'string' ? req.body.description.trim() : '';
+    const category = req.body.category || '';
+
+    if (!title) return res.status(400).json({ message: 'Title is required.' });
+    if (title.length > 120) return res.status(400).json({ message: 'Title is too long (max 120 characters).' });
+    if (description.length > 2000) {
+      return res.status(400).json({ message: 'Description is too long (max 2000 characters).' });
+    }
+    if (category && !Player.POSITIONS.includes(category)) {
+      return res.status(400).json({ message: 'Invalid category.' });
+    }
+
+    video.title = title;
+    video.description = description || undefined;
+    video.category = category || undefined;
+    await video.save();
+
+    res.json(toPublicVideo(video.toObject()));
+  } catch (err) {
+    console.error('Update video error:', err.message);
+    res.status(500).json({ message: 'Could not update the video.' });
+  }
+});
+
+// Delete a video from the database and from Cloudinary.
+router.delete('/:id', auth, requireRole('club'), async (req, res) => {
+  try {
+    const video = await findManageableVideo(req, res);
+    if (!video) return;
+
+    const publicId = video.cloudinaryId || publicIdFromVideoUrl(video.videoUrl);
+    if (publicId) {
+      try {
+        await cloudinary.uploader.destroy(publicId, { resource_type: 'video', invalidate: true });
+      } catch (err) {
+        // The database record is still removed; the file can be cleaned up in Cloudinary later.
+        console.error('Cloudinary delete error:', err.message);
+      }
+    }
+
+    await video.deleteOne();
+    res.json({ message: 'Video deleted.' });
+  } catch (err) {
+    console.error('Delete video error:', err.message);
+    res.status(500).json({ message: 'Could not delete the video.' });
   }
 });
 

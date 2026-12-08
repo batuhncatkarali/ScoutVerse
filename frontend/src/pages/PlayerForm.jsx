@@ -67,7 +67,7 @@ const PlayerForm = () => {
     try {
       const res = isEdit ? await API.put(`/players/${id}`, form) : await API.post('/players', form);
       const playerId = res.data._id;
-      navigate(returnToUpload ? `/upload?player=${playerId}` : `/players/${playerId}`);
+      navigate(returnToUpload ? `/club/upload?player=${playerId}` : '/club/players');
     } catch (err) {
       const data = err.response?.data;
       setError(data?.message || 'Could not save the player. Please try again.');
@@ -91,7 +91,7 @@ const PlayerForm = () => {
   if (loading) return <div className="text-white text-center mt-20 font-black">LOADING...</div>;
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <div className="max-w-2xl">
       <div className="bg-[#111827] border border-gray-800 p-8 md:p-10 rounded-[2.5rem] shadow-2xl">
         <h2 className="text-3xl font-black text-white mb-2">{isEdit ? 'Edit Player' : 'Add New Player'}</h2>
         <p className="text-gray-500 mb-8">Only the name is required. You can fill in the rest later.</p>
