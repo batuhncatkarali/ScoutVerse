@@ -74,16 +74,64 @@ function canEdit(player, user) {
   return !player.createdBy || String(player.createdBy) === String(user.id);
 }
 
-// GET /api/players?search=arda  — public list, used by the players page and the upload form.
+// Turns the query string of GET /api/players into a MongoDB filter and a sort option.
+// Supported: search, position, detailedPosition, foot, nationality, minAge, maxAge, hasVideo, sort.
+function buildPlayerQuery(query, now = new Date()) {
+  const filter = {};
+  const search = typeof query.search === 'string' ? query.search.trim() : '';
+  if (search) filter.name = { $regex: escapeRegex(search), $options: 'i' };
+  if (POSITIONS.includes(query.position)) filter.position = query.position;
+  if (DETAILED_POSITIONS[query.detailedPosition]) filter.detailedPosition = query.detailedPosition;
+  if (FEET.includes(query.foot)) filter.preferredFoot = query.foot;
+
+  const nationality = typeof query.nationality === 'string' ? query.nationality.trim() : '';
+  if (nationality) filter.nationality = { $regex: `^${escapeRegex(nationality)}$`, $options: 'i' };
+
+  // Age limits become birth date limits. Someone is at least N years old
+  // if they were born on or before today's date N years ago.
+  const yearsAgo = (years) => {
+    const d = new Date(now);
+    d.setFullYear(d.getFullYear() - years);
+    return d;
+  };
+  const minAge = parseInt(query.minAge, 10);
+  const maxAge = parseInt(query.maxAge, 10);
+  const birthDate = {};
+  if (minAge >= 0 && minAge <= 60) birthDate.$lte = yearsAgo(minAge);
+  if (maxAge >= 0 && maxAge <= 60) birthDate.$gt = yearsAgo(maxAge + 1);
+  if (Object.keys(birthDate).length) filter.birthDate = birthDate;
+
+  const sort = ['name', 'youngest', 'oldest', 'videos'].includes(query.sort) ? query.sort : 'name';
+  const hasVideo = query.hasVideo === 'true' || query.hasVideo === '1';
+
+  return { filter, sort, hasVideo };
+}
+
+// Sorts players in place. Players without a birth date always go last when sorting by age.
+function sortPlayers(players, sort) {
+  const time = (p) => (p.birthDate ? new Date(p.birthDate).getTime() : null);
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  const byAge = (direction) => (a, b) => {
+    const ta = time(a);
+    const tb = time(b);
+    if (ta === null && tb === null) return byName(a, b);
+    if (ta === null) return 1;
+    if (tb === null) return -1;
+    return direction * (tb - ta) || byName(a, b);
+  };
+
+  if (sort === 'youngest') players.sort(byAge(1));
+  else if (sort === 'oldest') players.sort(byAge(-1));
+  else if (sort === 'videos') players.sort((a, b) => b.videoCount - a.videoCount || byName(a, b));
+  else players.sort(byName);
+  return players;
+}
+
+// GET /api/players?search=arda&foot=Left&maxAge=18  — public list, used by the players page and the upload form.
 router.get('/', async (req, res) => {
   try {
-    const filter = {};
-    const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
-    if (search) filter.name = { $regex: escapeRegex(search), $options: 'i' };
-    if (POSITIONS.includes(req.query.position)) filter.position = req.query.position;
-    if (DETAILED_POSITIONS[req.query.detailedPosition]) filter.detailedPosition = req.query.detailedPosition;
-
-    const players = await Player.find(filter).sort({ name: 1 }).limit(200).lean();
+    const { filter, sort, hasVideo } = buildPlayerQuery(req.query);
+    const players = await Player.find(filter).limit(500).lean();
 
     // Number of videos per player, shown on the player cards.
     const counts = await Video.aggregate([
@@ -92,10 +140,23 @@ router.get('/', async (req, res) => {
     ]);
     const countById = Object.fromEntries(counts.map((c) => [String(c._id), c.count]));
 
-    res.json(players.map((p) => ({ ...p, videoCount: countById[String(p._id)] || 0 })));
+    let result = players.map((p) => ({ ...p, videoCount: countById[String(p._id)] || 0 }));
+    if (hasVideo) result = result.filter((p) => p.videoCount > 0);
+    res.json(sortPlayers(result, sort));
   } catch (err) {
     console.error('Players list error:', err.message);
     res.status(500).json({ message: 'Could not load players.' });
+  }
+});
+
+// GET /api/players/nationalities — every nationality in use, for the filter dropdown.
+router.get('/nationalities', async (req, res) => {
+  try {
+    const values = await Player.distinct('nationality');
+    res.json(values.filter(Boolean).sort((a, b) => a.localeCompare(b)));
+  } catch (err) {
+    console.error('Nationalities error:', err.message);
+    res.status(500).json({ message: 'Could not load nationalities.' });
   }
 });
 
@@ -193,3 +254,5 @@ router.put('/:id', auth, requireRole('club'), async (req, res) => {
 module.exports = router;
 module.exports.canEdit = canEdit;
 module.exports.parsePlayerInput = parsePlayerInput;
+module.exports.buildPlayerQuery = buildPlayerQuery;
+module.exports.sortPlayers = sortPlayers;
