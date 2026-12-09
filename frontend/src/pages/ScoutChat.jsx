@@ -110,7 +110,7 @@ const ScoutChat = () => {
     return (
       <div className="max-w-xl mx-auto mt-20 text-center">
         <p className="text-xl font-bold text-gray-300 mb-6">The Scout Chat is only available to scout accounts.</p>
-        <Link to="/login" className="bg-[#059669] text-white px-6 py-3 rounded-full font-bold hover:bg-[#10b981] transition-all">
+        <Link to="/login" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
           Login as a scout
         </Link>
       </div>
@@ -125,7 +125,7 @@ const ScoutChat = () => {
           <p className="text-gray-500 mt-2">Share opinions on players with other scouts.</p>
         </div>
         <span className="flex items-center gap-2 text-xs text-gray-400">
-          <span className={`w-2 h-2 rounded-full ${status === 'online' ? 'bg-[#34d399]' : 'bg-gray-600'}`}></span>
+          <span className={`w-2 h-2 rounded-full ${status === 'online' ? 'bg-accent' : 'bg-gray-600'}`}></span>
           {status === 'online' ? 'Connected' : 'Connecting…'}
         </span>
       </div>
@@ -137,7 +137,7 @@ const ScoutChat = () => {
               <button
                 onClick={loadOlder}
                 disabled={loadingOlder}
-                className="text-xs text-gray-400 hover:text-white border border-gray-800 rounded-full px-4 py-1 cursor-pointer disabled:opacity-50"
+                className="text-xs text-gray-400 hover:text-white border border-gray-800 rounded-sm px-4 py-1 cursor-pointer disabled:opacity-50"
               >
                 {loadingOlder ? 'Loading…' : 'Load older messages'}
               </button>
@@ -154,12 +154,12 @@ const ScoutChat = () => {
               <div key={m._id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
                 <div
                   className={`max-w-[75%] rounded-2xl px-4 py-2 ${
-                    mine ? 'bg-[#059669] text-white rounded-br-sm' : 'bg-gray-800 text-gray-100 rounded-bl-sm'
+                    mine ? 'bg-accent text-black rounded-br-sm' : 'bg-gray-800 text-gray-100 rounded-bl-sm'
                   }`}
                 >
-                  {!mine && <p className="text-xs font-bold text-[#34d399] mb-1">{m.senderName}</p>}
+                  {!mine && <p className="text-xs font-bold text-accent mb-1">{m.senderName}</p>}
                   <p className="whitespace-pre-wrap break-words">{m.text}</p>
-                  <p className={`text-[10px] mt-1 text-right ${mine ? 'text-emerald-100/70' : 'text-gray-500'}`}>
+                  <p className={`text-[10px] mt-1 text-right ${mine ? 'text-black/60' : 'text-gray-500'}`}>
                     {formatTime(m.createdAt)}
                   </p>
                 </div>
@@ -178,12 +178,12 @@ const ScoutChat = () => {
             onChange={(e) => setText(e.target.value)}
             maxLength={1000}
             placeholder="Write a message…"
-            className="flex-1 bg-[#030712] border border-gray-800 rounded-xl px-4 py-3 text-white outline-none focus:border-[#34d399] transition-all"
+            className="flex-1 bg-ink border border-gray-800 rounded-xl px-4 py-3 text-white outline-none focus:border-accent transition-all"
           />
           <button
             type="submit"
             disabled={!text.trim() || status !== 'online'}
-            className="bg-[#34d399] text-black font-bold px-6 rounded-xl hover:bg-[#10b981] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-accent text-black font-bold px-6 rounded-xl hover:bg-accent-hover transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Send
           </button>

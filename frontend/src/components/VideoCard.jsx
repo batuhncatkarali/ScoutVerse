@@ -25,7 +25,7 @@ const VideoCard = ({ video, isLoggedIn, showPlayer = true }) => {
     >
       <div
         className={`bg-gray-900/40 border border-gray-800 rounded-2xl overflow-hidden p-1 h-full transition-all
-        ${isLoggedIn ? 'hover:border-[#34d399]' : 'opacity-80'}`}
+        ${isLoggedIn ? 'hover:border-accent' : 'opacity-80'}`}
       >
         <div className="aspect-video bg-black rounded-xl relative mb-4 overflow-hidden">
           {video.thumbnail ? (
@@ -40,7 +40,7 @@ const VideoCard = ({ video, isLoggedIn, showPlayer = true }) => {
           ) : (
             isLoggedIn && (
               <div className="w-full h-full flex items-center justify-center">
-                <span className="text-[#34d399] font-mono text-xs opacity-70">VIEW ANALYSIS</span>
+                <span className="text-accent font-mono text-xs opacity-70">VIEW ANALYSIS</span>
               </div>
             )
           )}
@@ -49,13 +49,13 @@ const VideoCard = ({ video, isLoggedIn, showPlayer = true }) => {
 
           {isLoggedIn ? (
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <span className="w-14 h-14 rounded-full bg-[#34d399]/90 flex items-center justify-center shadow-lg">
+              <span className="w-14 h-14 rounded-full bg-accent/90 flex items-center justify-center shadow-lg">
                 <span className="ml-1 w-0 h-0 border-y-[10px] border-y-transparent border-l-[16px] border-l-black"></span>
               </span>
             </div>
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex items-center gap-2 bg-black/70 border border-gray-700 rounded-full px-4 py-2">
+              <span className="flex items-center gap-2 bg-black/70 border border-gray-700 rounded-sm px-4 py-2">
                 <span className="text-base">🔒</span>
                 <span className="text-[10px] font-black uppercase tracking-widest text-white">Member Only</span>
               </span>
@@ -64,7 +64,7 @@ const VideoCard = ({ video, isLoggedIn, showPlayer = true }) => {
         </div>
 
         <div className="px-3 pb-3">
-          <h3 className="text-lg font-bold text-white mb-1 group-hover:text-[#34d399] transition-colors">
+          <h3 className="text-lg font-bold text-white mb-1 group-hover:text-accent transition-colors">
             {video.title || video.player}
           </h3>
           {showPlayer && video.title && (
@@ -75,7 +75,7 @@ const VideoCard = ({ video, isLoggedIn, showPlayer = true }) => {
                   tabIndex={0}
                   onClick={openPlayer}
                   onKeyDown={(e) => e.key === 'Enter' && openPlayer(e)}
-                  className="text-gray-400 hover:text-[#34d399] hover:underline cursor-pointer"
+                  className="text-gray-400 hover:text-accent hover:underline cursor-pointer"
                 >
                   {video.player}
                 </span>
@@ -89,7 +89,7 @@ const VideoCard = ({ video, isLoggedIn, showPlayer = true }) => {
           </p>
 
           <div className="flex justify-between items-center border-t border-gray-800 pt-3">
-            <span className="text-[#34d399] text-xs font-bold uppercase tracking-wider">{video.category}</span>
+            <span className="text-accent text-xs font-bold uppercase tracking-wider">{video.category}</span>
             <span className="text-gray-600 text-[10px]">{new Date(video.uploadDate).toLocaleDateString()}</span>
           </div>
         </div>

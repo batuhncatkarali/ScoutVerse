@@ -4,7 +4,7 @@ import API from '../api';
 import { POSITIONS } from '../playerUtils';
 
 const inputClass =
-  'w-full bg-[#030712] border border-gray-800 rounded-2xl px-5 py-3 text-white focus:border-[#34d399] outline-none transition-all';
+  'w-full bg-ink border border-gray-800 rounded-2xl px-5 py-3 text-white focus:border-accent outline-none transition-all';
 const labelClass = 'block text-sm font-bold text-gray-400 mb-2 ml-1';
 
 const UploadVideo = () => {
@@ -89,7 +89,7 @@ const UploadVideo = () => {
       <h2 className="text-3xl font-bold tracking-tight text-gray-100">Upload Video</h2>
       <p className="text-gray-500 mt-2 mb-8">Add a new highlight video to a player's profile.</p>
 
-      <form onSubmit={handleSubmit} className="bg-[#111827] border border-gray-800 p-8 rounded-[2rem] space-y-5">
+      <form onSubmit={handleSubmit} className="bg-ink-2 border border-gray-800 p-8 rounded-xl space-y-5">
         <div>
           <label className={labelClass}>Player *</label>
           <select value={formData.playerId} onChange={onPlayerChange} required className={inputClass}>
@@ -101,7 +101,7 @@ const UploadVideo = () => {
               </option>
             ))}
           </select>
-          <Link to="/club/players/new?return=upload" className="inline-block text-sm text-[#34d399] hover:underline mt-2 ml-1">
+          <Link to="/club/players/new?return=upload" className="inline-block text-sm text-accent hover:underline mt-2 ml-1">
             Player not in the list? Add a new player →
           </Link>
         </div>
@@ -126,7 +126,7 @@ const UploadVideo = () => {
             accept="video/*"
             onChange={(e) => setSelectedFile(e.target.files[0])}
             required
-            className="w-full bg-[#030712] border-2 border-dashed border-gray-800 rounded-2xl px-5 py-5 text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-[#34d399] file:text-black hover:file:bg-[#10b981] cursor-pointer"
+            className="w-full bg-ink border-2 border-dashed border-gray-800 rounded-2xl px-5 py-5 text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-accent file:text-black hover:file:bg-accent-hover cursor-pointer"
           />
         </div>
 
@@ -159,14 +159,14 @@ const UploadVideo = () => {
 
         {uploading && (
           <div className="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
-            <div className="bg-[#34d399] h-2 transition-all" style={{ width: `${progress}%` }}></div>
+            <div className="bg-accent h-2 transition-all" style={{ width: `${progress}%` }}></div>
           </div>
         )}
 
         <button
           type="submit"
           disabled={uploading}
-          className="w-full bg-[#34d399] text-black font-black py-4 rounded-2xl hover:bg-[#10b981] transition-all shadow-lg cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+          className="w-full bg-accent text-black font-black py-4 rounded-2xl hover:bg-accent-hover transition-all shadow-lg cursor-pointer disabled:opacity-60 disabled:cursor-wait"
         >
           {!uploading ? 'Upload to ScoutVerse (+)' : progress < 100 ? `Uploading… ${progress}%` : 'Processing video…'}
         </button>

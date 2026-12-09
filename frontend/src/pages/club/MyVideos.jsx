@@ -4,7 +4,7 @@ import API from '../../api';
 import { POSITIONS } from '../../playerUtils';
 
 const inputClass =
-  'w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-2 text-white focus:border-[#34d399] outline-none transition-all text-sm';
+  'w-full bg-ink border border-gray-800 rounded-xl px-4 py-2 text-white focus:border-accent outline-none transition-all text-sm';
 
 const MyVideos = () => {
   const [videos, setVideos] = useState(null);
@@ -61,7 +61,7 @@ const MyVideos = () => {
           <h2 className="text-3xl font-bold tracking-tight text-gray-100">My Videos</h2>
           <p className="text-gray-500 mt-2">Edit or remove the videos your club uploaded.</p>
         </div>
-        <Link to="/club/upload" className="bg-[#34d399] text-black font-bold px-6 py-3 rounded-xl hover:bg-[#10b981] transition-all">
+        <Link to="/club/upload" className="bg-accent text-black font-bold px-6 py-3 rounded-xl hover:bg-accent-hover transition-all">
           ⬆️ Upload Video
         </Link>
       </div>
@@ -113,7 +113,7 @@ const MyVideos = () => {
                         <button
                           onClick={() => saveEdit(v._id)}
                           disabled={busy || !draft.title.trim()}
-                          className="bg-[#34d399] text-black font-bold text-sm px-4 py-2 rounded-lg hover:bg-[#10b981] cursor-pointer disabled:opacity-50"
+                          className="bg-accent text-black font-bold text-sm px-4 py-2 rounded-lg hover:bg-accent-hover cursor-pointer disabled:opacity-50"
                         >
                           {busy ? 'Saving…' : 'Save'}
                         </button>
@@ -131,11 +131,11 @@ const MyVideos = () => {
                         <p className="font-bold text-white">{v.title || '(untitled)'}</p>
                         <p className="text-sm text-gray-400">
                           {v.playerRef ? (
-                            <Link to={`/players/${v.playerRef}`} className="hover:text-[#34d399]">{v.player}</Link>
+                            <Link to={`/players/${v.playerRef}`} className="hover:text-accent">{v.player}</Link>
                           ) : (
                             v.player
                           )}
-                          {v.category && <span className="text-[#34d399]"> · {v.category}</span>}
+                          {v.category && <span className="text-accent"> · {v.category}</span>}
                         </p>
                         <p className="text-xs text-gray-600 mt-1">
                           {new Date(v.uploadDate).toLocaleDateString()}
@@ -147,7 +147,7 @@ const MyVideos = () => {
                         <button
                           onClick={() => startEdit(v)}
                           disabled={busy}
-                          className="text-sm text-gray-300 border border-gray-700 rounded-lg px-4 py-2 hover:border-[#34d399] hover:text-[#34d399] cursor-pointer"
+                          className="text-sm text-gray-300 border border-gray-700 rounded-lg px-4 py-2 hover:border-accent hover:text-accent cursor-pointer"
                         >
                           Edit
                         </button>

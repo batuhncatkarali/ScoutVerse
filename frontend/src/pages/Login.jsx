@@ -36,7 +36,7 @@ const Login = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">
-      <div className="bg-[#111827] border border-gray-800 p-10 rounded-[2.5rem] shadow-2xl w-full max-w-md">
+      <div className="bg-ink-2 border border-gray-800 p-10 rounded-xl shadow-2xl w-full max-w-md">
         <h2 className="text-3xl font-black text-white text-center mb-2">Login</h2>
         <p className="text-gray-500 text-center mb-8 font-medium">Enter your details to access your account</p>
         
@@ -48,7 +48,7 @@ const Login = () => {
               name="email" 
               value={email} 
               onChange={onChange} 
-              className="w-full bg-[#030712] border border-gray-800 rounded-2xl px-5 py-4 text-white focus:border-[#34d399] outline-none transition-all placeholder:text-gray-700"
+              className="w-full bg-ink border border-gray-800 rounded-2xl px-5 py-4 text-white focus:border-accent outline-none transition-all placeholder:text-gray-700"
               placeholder="example@mail.com" 
               required 
             />
@@ -61,7 +61,7 @@ const Login = () => {
               name="password" 
               value={password} 
               onChange={onChange} 
-              className="w-full bg-[#030712] border border-gray-800 rounded-2xl px-5 py-4 text-white focus:border-[#34d399] outline-none transition-all placeholder:text-gray-700"
+              className="w-full bg-ink border border-gray-800 rounded-2xl px-5 py-4 text-white focus:border-accent outline-none transition-all placeholder:text-gray-700"
               placeholder="••••••••" 
               required 
             />
@@ -70,7 +70,7 @@ const Login = () => {
           <button 
             type="submit" 
             disabled={submitting}
-            className="w-full bg-[#34d399] text-black font-black py-4 rounded-2xl hover:bg-[#10b981] transition-all shadow-lg mt-4 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+            className="w-full bg-accent text-black font-black py-4 rounded-2xl hover:bg-accent-hover transition-all shadow-lg mt-4 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
           >
             {submitting ? 'Logging in…' : 'Login'}
           </button>
@@ -78,7 +78,7 @@ const Login = () => {
 
         <p className="text-center text-gray-500 mt-8 text-sm">
           Don't have an account? 
-          <Link to="/register" className="text-[#34d399] font-bold hover:underline ml-1">Register</Link>
+          <Link to="/register" className="text-accent font-bold hover:underline ml-1">Register</Link>
         </p>
       </div>
     </div>

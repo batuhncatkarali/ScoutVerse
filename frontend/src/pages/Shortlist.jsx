@@ -35,7 +35,7 @@ const ShortlistItem = ({ item, onRemove, onNoteSaved }) => {
           {item.latestVideo?.thumbnail ? (
             <img src={item.latestVideo.thumbnail} alt="" loading="lazy" className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[#34d399] font-black text-3xl">
+            <div className="w-full h-full flex items-center justify-center text-accent font-black text-3xl">
               {initials(player.name)}
             </div>
           )}
@@ -45,7 +45,7 @@ const ShortlistItem = ({ item, onRemove, onNoteSaved }) => {
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-start gap-3">
           <div className="min-w-0">
-            <Link to={`/players/${player._id}`} className="text-xl font-bold text-white hover:text-[#34d399] transition-colors">
+            <Link to={`/players/${player._id}`} className="text-xl font-bold text-white hover:text-accent transition-colors">
               {player.name}
             </Link>
             <p className="text-sm text-gray-400">
@@ -73,17 +73,17 @@ const ShortlistItem = ({ item, onRemove, onNoteSaved }) => {
             maxLength={1000}
             rows={2}
             placeholder="Only you can see this. e.g. Watch again vs. strong opponents…"
-            className="w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-2 text-white text-sm focus:border-[#34d399] outline-none resize-y"
+            className="w-full bg-ink border border-gray-800 rounded-xl px-4 py-2 text-white text-sm focus:border-accent outline-none resize-y"
           />
           <div className="flex items-center gap-3 mt-2">
             <button
               onClick={saveNote}
               disabled={!changed || saving}
-              className="bg-[#34d399] text-black text-sm font-bold px-4 py-1.5 rounded-lg hover:bg-[#10b981] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="bg-accent text-black text-sm font-bold px-4 py-1.5 rounded-lg hover:bg-accent-hover cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {saving ? 'Saving…' : 'Save note'}
             </button>
-            {savedMessage && <span className="text-xs text-[#34d399]">{savedMessage}</span>}
+            {savedMessage && <span className="text-xs text-accent">{savedMessage}</span>}
           </div>
         </div>
       </div>
@@ -120,7 +120,7 @@ const Shortlist = () => {
     return (
       <div className="max-w-xl mx-auto mt-20 text-center">
         <p className="text-xl font-bold text-gray-300 mb-6">The shortlist is only available to scout accounts.</p>
-        <Link to="/login" className="bg-[#059669] text-white px-6 py-3 rounded-full font-bold hover:bg-[#10b981] transition-all">
+        <Link to="/login" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
           Login as a scout
         </Link>
       </div>
@@ -137,10 +137,10 @@ const Shortlist = () => {
       ) : items === null ? (
         <p className="text-gray-500">Loading…</p>
       ) : items.length === 0 ? (
-        <div className="border-2 border-dashed border-gray-800 rounded-[2rem] p-12 text-center">
+        <div className="border-2 border-dashed border-gray-800 rounded-xl p-12 text-center">
           <p className="text-xl font-bold text-gray-400 mb-2">Your shortlist is empty</p>
           <p className="text-gray-500 mb-6">Tap the ☆ star on a player to save them here.</p>
-          <Link to="/players" className="bg-[#059669] text-white px-6 py-3 rounded-full font-bold hover:bg-[#10b981] transition-all">
+          <Link to="/players" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
             Browse Players
           </Link>
         </div>

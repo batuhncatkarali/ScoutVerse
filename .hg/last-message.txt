@@ -1,1 +1,1 @@
-Add scout chat, thumbnails and security improvements
+Add player profiles, club panel and scout shortlist

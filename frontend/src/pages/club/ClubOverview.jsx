@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import API from '../../api';
 
 const StatCard = ({ label, value, to }) => (
-  <Link to={to} className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-[#34d399] transition-all">
+  <Link to={to} className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-accent transition-all">
     <p className="text-xs font-bold uppercase tracking-widest text-gray-500">{label}</p>
     <p className="text-4xl font-black text-white mt-2">{value ?? '…'}</p>
   </Link>
@@ -36,12 +36,12 @@ const ClubOverview = () => {
       </div>
 
       <div className="flex flex-wrap gap-3 mb-10">
-        <Link to="/club/upload" className="bg-[#34d399] text-black font-bold px-6 py-3 rounded-xl hover:bg-[#10b981] transition-all">
+        <Link to="/club/upload" className="bg-accent text-black font-bold px-6 py-3 rounded-xl hover:bg-accent-hover transition-all">
           ⬆️ Upload Video
         </Link>
         <Link
           to="/club/players/new"
-          className="border border-gray-700 text-gray-200 font-bold px-6 py-3 rounded-xl hover:border-[#34d399] hover:text-[#34d399] transition-all"
+          className="border border-gray-700 text-gray-200 font-bold px-6 py-3 rounded-xl hover:border-accent hover:text-accent transition-all"
         >
           + Add Player
         </Link>
@@ -58,7 +58,7 @@ const ClubOverview = () => {
             <Link
               key={v._id}
               to={`/video/${v._id}`}
-              className="flex items-center gap-4 bg-gray-900/40 border border-gray-800 rounded-xl p-3 hover:border-[#34d399] transition-all"
+              className="flex items-center gap-4 bg-gray-900/40 border border-gray-800 rounded-xl p-3 hover:border-accent transition-all"
             >
               <div className="w-28 aspect-video bg-black rounded-lg overflow-hidden shrink-0">
                 {v.thumbnail && <img src={v.thumbnail} alt="" loading="lazy" className="w-full h-full object-cover" />}

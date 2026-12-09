@@ -16,7 +16,7 @@ const EMPTY = {
 };
 
 const inputClass =
-  'w-full bg-[#030712] border border-gray-800 rounded-2xl px-5 py-3 text-white focus:border-[#34d399] outline-none transition-all';
+  'w-full bg-ink border border-gray-800 rounded-2xl px-5 py-3 text-white focus:border-accent outline-none transition-all';
 const labelClass = 'block text-sm font-bold text-gray-400 mb-2 ml-1';
 
 // Used both for adding a new player (/players/new) and editing one (/players/:id/edit).
@@ -81,7 +81,7 @@ const PlayerForm = () => {
         <p className="text-xl font-bold text-gray-300 mb-6">
           {forbidden ? 'You can only edit players your club added.' : 'Only club accounts can add or edit players.'}
         </p>
-        <Link to="/players" className="bg-[#059669] text-white px-6 py-3 rounded-full font-bold hover:bg-[#10b981] transition-all">
+        <Link to="/players" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
           All Players
         </Link>
       </div>
@@ -92,7 +92,7 @@ const PlayerForm = () => {
 
   return (
     <div className="max-w-2xl">
-      <div className="bg-[#111827] border border-gray-800 p-8 md:p-10 rounded-[2.5rem] shadow-2xl">
+      <div className="bg-ink-2 border border-gray-800 p-8 md:p-10 rounded-xl shadow-2xl">
         <h2 className="text-3xl font-black text-white mb-2">{isEdit ? 'Edit Player' : 'Add New Player'}</h2>
         <p className="text-gray-500 mb-8">Only the name is required. You can fill in the rest later.</p>
 
@@ -160,7 +160,7 @@ const PlayerForm = () => {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 bg-[#34d399] text-black font-black py-4 rounded-2xl hover:bg-[#10b981] transition-all shadow-lg cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+              className="flex-1 bg-accent text-black font-black py-4 rounded-2xl hover:bg-accent-hover transition-all shadow-lg cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
               {saving ? 'Saving…' : isEdit ? 'Save Changes' : 'Add Player'}
             </button>

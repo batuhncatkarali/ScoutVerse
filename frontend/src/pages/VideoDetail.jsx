@@ -35,7 +35,7 @@ function VideoDetail() {
         <p className="text-xl font-bold text-gray-300 mb-6">{error}</p>
         <Link
           to={needsLogin ? '/login' : '/'}
-          className="bg-[#059669] text-white px-6 py-3 rounded-full font-bold hover:bg-[#10b981] transition-all"
+          className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all"
         >
           {needsLogin ? 'Go to Login' : 'Back to Feed'}
         </Link>
@@ -49,7 +49,7 @@ function VideoDetail() {
     <div className="max-w-6xl mx-auto p-6 min-h-screen">
       <Link to="/" className="inline-block text-gray-400 hover:text-white mb-6">← Back to Feed</Link>
 
-      <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-gray-800 bg-black">
+      <div className="relative rounded-xl overflow-hidden shadow-2xl border-4 border-gray-800 bg-black">
         <video
           key={video.videoUrl}
           controls
@@ -62,10 +62,10 @@ function VideoDetail() {
         </video>
       </div>
 
-      <div className="mt-12 p-10 bg-gray-900/60 backdrop-blur-xl rounded-[3rem] border border-gray-800 shadow-2xl">
+      <div className="mt-12 p-10 bg-gray-900/60 backdrop-blur-xl rounded-xl border border-gray-800 shadow-2xl">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {video.category && (
-            <span className="text-[#34d399] text-xs font-bold uppercase tracking-wider border border-[#34d399]/40 rounded-full px-3 py-1">
+            <span className="text-accent text-xs font-bold uppercase tracking-wider border border-accent/40 rounded-sm px-3 py-1">
               {video.category}
             </span>
           )}
@@ -78,7 +78,7 @@ function VideoDetail() {
         </div>
         {video.playerRef?._id ? (
           <Link to={`/players/${video.playerRef._id}`} className="group inline-block">
-            <h1 className="text-4xl md:text-6xl font-black text-white italic uppercase tracking-tighter break-words group-hover:text-[#34d399] transition-colors">
+            <h1 className="text-4xl md:text-6xl font-black text-white italic uppercase tracking-tighter break-words group-hover:text-accent transition-colors">
               {video.playerRef.name || video.player}
             </h1>
           </Link>
@@ -97,14 +97,14 @@ function VideoDetail() {
               .filter(Boolean)
               .join(' · ')}
             {' '}
-            <Link to={`/players/${video.playerRef._id}`} className="text-[#34d399] hover:underline ml-2">
+            <Link to={`/players/${video.playerRef._id}`} className="text-accent hover:underline ml-2">
               View profile →
             </Link>
           </p>
         )}
         {video.title && <p className="text-gray-400 text-lg mt-2">{video.title}</p>}
         <div className="mt-6 p-8 bg-black/40 rounded-2xl border border-gray-800">
-          <h3 className="text-[#34d399] font-bold uppercase tracking-widest mb-4">Tactical Analysis</h3>
+          <h3 className="text-accent font-bold uppercase tracking-widest mb-4">Tactical Analysis</h3>
           <p className="text-gray-300 text-xl leading-relaxed italic whitespace-pre-line">
             {video.description || 'No notes yet.'}
           </p>

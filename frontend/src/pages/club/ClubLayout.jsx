@@ -16,7 +16,7 @@ const ClubLayout = () => {
     return (
       <div className="max-w-xl mx-auto mt-20 text-center">
         <p className="text-xl font-bold text-gray-300 mb-6">The Club Panel is only available to club accounts.</p>
-        <Link to="/login" className="bg-[#059669] text-white px-6 py-3 rounded-full font-bold hover:bg-[#10b981] transition-all">
+        <Link to="/login" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
           Login as a club
         </Link>
       </div>
@@ -36,7 +36,7 @@ const ClubLayout = () => {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-3 rounded-xl font-bold whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-[#059669]/20 text-[#34d399] border border-[#34d399]/40'
+                    ? 'bg-accent/20 text-accent border border-accent/40'
                     : 'text-gray-400 hover:text-white hover:bg-gray-900/60 border border-transparent'
                 }`
               }

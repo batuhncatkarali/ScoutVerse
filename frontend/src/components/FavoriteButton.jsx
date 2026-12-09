@@ -50,7 +50,7 @@ const FavoriteButton = ({ playerId, saved, onChange, compact = false }) => {
       type="button"
       onClick={toggle}
       disabled={busy}
-      className={`px-5 py-2 rounded-full font-bold transition-all cursor-pointer disabled:opacity-50 border ${
+      className={`px-5 py-2 rounded-sm font-bold uppercase tracking-wide text-sm transition-all cursor-pointer disabled:opacity-50 border ${
         saved
           ? 'bg-yellow-400/10 border-yellow-400/60 text-yellow-400 hover:bg-yellow-400/20'
           : 'border-gray-700 text-gray-300 hover:border-yellow-400 hover:text-yellow-400'

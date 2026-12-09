@@ -41,7 +41,7 @@ const PlayerProfile = () => {
     return (
       <div className="max-w-xl mx-auto mt-20 text-center">
         <p className="text-xl font-bold text-gray-300 mb-6">{error}</p>
-        <Link to="/players" className="bg-[#059669] text-white px-6 py-3 rounded-full font-bold hover:bg-[#10b981] transition-all">
+        <Link to="/players" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
           All Players
         </Link>
       </div>
@@ -56,14 +56,14 @@ const PlayerProfile = () => {
     <main className="max-w-6xl mx-auto">
       <Link to="/players" className="inline-block text-gray-400 hover:text-white mb-6">← All Players</Link>
 
-      <section className="p-8 md:p-10 bg-gray-900/60 rounded-[2.5rem] border border-gray-800 shadow-2xl">
+      <section className="p-8 md:p-10 bg-gray-900/60 rounded-xl border border-gray-800 shadow-2xl">
         <div className="flex flex-wrap items-center gap-6">
-          <div className="w-24 h-24 shrink-0 rounded-full bg-[#059669]/20 border-2 border-[#34d399]/50 flex items-center justify-center text-[#34d399] font-black text-3xl">
+          <div className="w-24 h-24 shrink-0 rounded-full bg-accent/20 border-2 border-accent/50 flex items-center justify-center text-accent font-black text-3xl">
             {initials(player.name)}
           </div>
           <div className="flex-1 min-w-0">
             {player.position && (
-              <span className="text-[#34d399] text-xs font-bold uppercase tracking-wider border border-[#34d399]/40 rounded-full px-3 py-1">
+              <span className="text-accent text-xs font-bold uppercase tracking-wider border border-accent/40 rounded-sm px-3 py-1">
                 {player.position}
               </span>
             )}
@@ -76,7 +76,7 @@ const PlayerProfile = () => {
           {canEditPlayer(player) && (
             <Link
               to={`/club/players/${player._id}/edit`}
-              className="border border-gray-700 text-gray-300 px-5 py-2 rounded-full font-bold hover:border-[#34d399] hover:text-[#34d399] transition-all"
+              className="border border-gray-700 text-gray-300 px-5 py-2 rounded-sm font-bold hover:border-accent hover:text-accent transition-all"
             >
               Edit Profile
             </Link>
@@ -93,7 +93,7 @@ const PlayerProfile = () => {
 
         {player.bio && (
           <div className="mt-6 p-6 bg-black/30 rounded-2xl border border-gray-800">
-            <h3 className="text-[#34d399] font-bold uppercase tracking-widest text-sm mb-3">About</h3>
+            <h3 className="text-accent font-bold uppercase tracking-widest text-sm mb-3">About</h3>
             <p className="text-gray-300 leading-relaxed whitespace-pre-line">{player.bio}</p>
           </div>
         )}

@@ -48,7 +48,7 @@ const Players = () => {
         {isClub && (
           <Link
             to="/club/players"
-            className="border border-gray-700 text-gray-300 px-6 py-3 rounded-xl font-bold hover:border-[#34d399] hover:text-[#34d399] transition-all"
+            className="border border-gray-700 text-gray-300 px-6 py-3 rounded-xl font-bold hover:border-accent hover:text-accent transition-all"
           >
             Manage my players →
           </Link>
@@ -61,12 +61,12 @@ const Players = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name..."
-          className="flex-1 min-w-[200px] bg-gray-900/40 border border-gray-800 p-3 rounded-xl text-white outline-none focus:border-[#34d399] text-sm"
+          className="flex-1 min-w-[200px] bg-gray-900/40 border border-gray-800 p-3 rounded-xl text-white outline-none focus:border-accent text-sm"
         />
         <select
           value={position}
           onChange={(e) => setPosition(e.target.value)}
-          className="bg-gray-900/40 border border-gray-800 p-3 rounded-xl text-white outline-none focus:border-[#34d399] text-sm"
+          className="bg-gray-900/40 border border-gray-800 p-3 rounded-xl text-white outline-none focus:border-accent text-sm"
         >
           <option value="">All positions</option>
           {POSITIONS.map((p) => (
@@ -89,13 +89,13 @@ const Players = () => {
               <Link
                 key={player._id}
                 to={`/players/${player._id}`}
-                className="flex items-center gap-4 bg-gray-900/40 border border-gray-800 rounded-2xl p-5 hover:border-[#34d399] transition-all group"
+                className="flex items-center gap-4 bg-gray-900/40 border border-gray-800 rounded-2xl p-5 hover:border-accent transition-all group"
               >
-                <div className="w-14 h-14 shrink-0 rounded-full bg-[#059669]/20 border border-[#34d399]/40 flex items-center justify-center text-[#34d399] font-black text-lg">
+                <div className="w-14 h-14 shrink-0 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center text-accent font-black text-lg">
                   {initials(player.name)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-bold text-white truncate group-hover:text-[#34d399] transition-colors">
+                  <h3 className="text-lg font-bold text-white truncate group-hover:text-accent transition-colors">
                     {player.name}
                   </h3>
                   <p className="text-sm text-gray-400 truncate">
