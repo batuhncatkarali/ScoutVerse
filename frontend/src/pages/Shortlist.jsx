@@ -140,7 +140,7 @@ const Shortlist = () => {
         <div className="border-2 border-dashed border-gray-800 rounded-xl p-12 text-center">
           <p className="text-xl font-bold text-gray-400 mb-2">Your shortlist is empty</p>
           <p className="text-gray-500 mb-6">Tap the ☆ star on a player to save them here.</p>
-          <Link to="/players" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
+          <Link to="/" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
             Browse Players
           </Link>
         </div>

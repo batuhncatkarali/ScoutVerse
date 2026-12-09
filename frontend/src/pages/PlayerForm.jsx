@@ -90,7 +90,7 @@ const PlayerForm = () => {
         <p className="text-xl font-bold text-gray-300 mb-6">
           {forbidden ? 'You can only edit players your club added.' : 'Only club accounts can add or edit players.'}
         </p>
-        <Link to="/players" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
+        <Link to="/" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
           All Players
         </Link>
       </div>

@@ -87,7 +87,7 @@ function App() {
             <Route path="/upload" element={<RedirectToClubUpload />} />
             <Route path="/chat" element={<ScoutChat />} />
             <Route path="/shortlist" element={<Shortlist />} />
-            <Route path="/players" element={<Players />} />
+            <Route path="/players" element={<Navigate to="/" replace />} />
             <Route path="/players/new" element={<Navigate to="/club/players/new" replace />} />
             <Route path="/players/:id" element={<PlayerProfile />} />
             <Route path="/players/:id/edit" element={<RedirectToClubPlayerEdit />} />
@@ -102,9 +102,14 @@ function App() {
             </Route>
 
             <Route path="/" element={
-              <main>
+              <>
                 {!isLoggedIn && <Hero videoCount={loading ? null : videos.length} />}
+                <Players />
+              </>
+            } />
 
+            <Route path="/videos" element={
+              <main>
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
                   <div>
                     <h2 className="text-4xl md:text-5xl text-white">Video Feed</h2>

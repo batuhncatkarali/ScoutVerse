@@ -26,8 +26,8 @@ const Header = ({ isLoggedIn, userRole, onLogout }) => {
   useEffect(() => setOpen(false), [location.pathname]);
 
   const links = [
-    { to: '/', label: 'Videos', end: true },
-    { to: '/players', label: 'Players' },
+    { to: '/', label: 'Players', end: true },
+    { to: '/videos', label: 'Videos' },
     ...(userRole === 'scout' && isLoggedIn
       ? [
           { to: '/shortlist', label: '★ Shortlist' },

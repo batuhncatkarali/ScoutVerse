@@ -42,11 +42,11 @@ const Players = () => {
   }, [search, position, detailed]);
 
   return (
-    <main className="max-w-6xl mx-auto">
+    <main>
       <div className="flex flex-wrap justify-between items-end gap-4 mb-8">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-100">Players</h2>
-          <p className="text-gray-500 mt-2 text-lg">Browse player profiles and their videos.</p>
+          <h2 className="text-4xl md:text-5xl text-white">Players</h2>
+          <p className="text-gray-500 mt-1">Browse player profiles and their videos.</p>
         </div>
         {isClub && (
           <Link

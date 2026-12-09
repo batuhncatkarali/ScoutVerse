@@ -41,7 +41,7 @@ const PlayerProfile = () => {
     return (
       <div className="max-w-xl mx-auto mt-20 text-center">
         <p className="text-xl font-bold text-gray-300 mb-6">{error}</p>
-        <Link to="/players" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
+        <Link to="/" className="bg-accent text-black px-6 py-3 rounded-sm font-bold hover:bg-accent-hover transition-all">
           All Players
         </Link>
       </div>
@@ -54,7 +54,7 @@ const PlayerProfile = () => {
 
   return (
     <main className="max-w-6xl mx-auto">
-      <Link to="/players" className="inline-block text-gray-400 hover:text-white mb-6">← All Players</Link>
+      <Link to="/" className="inline-block text-gray-400 hover:text-white mb-6">← All Players</Link>
 
       <section className="p-8 md:p-10 bg-gray-900/60 rounded-xl border border-gray-800 shadow-2xl">
         <div className="flex flex-wrap items-center gap-6">

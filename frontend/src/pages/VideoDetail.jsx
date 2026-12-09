@@ -47,7 +47,7 @@ function VideoDetail() {
 
   return (
     <div className="max-w-6xl mx-auto p-6 min-h-screen">
-      <Link to="/" className="inline-block text-gray-400 hover:text-white mb-6">← Back to Feed</Link>
+      <Link to="/videos" className="inline-block text-gray-400 hover:text-white mb-6">← Back to Videos</Link>
 
       <div className="relative rounded-xl overflow-hidden shadow-2xl border-4 border-gray-800 bg-black">
         <video
