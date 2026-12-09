@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import API from '../api';
 import VideoCard from '../components/VideoCard';
 import FavoriteButton, { isScout } from '../components/FavoriteButton';
-import { ageFrom, initials, canEditPlayer } from '../playerUtils';
+import { ageFrom, initials, canEditPlayer, detailedLabel } from '../playerUtils';
 
 const Stat = ({ label, value }) => (
   <div className="bg-black/30 border border-gray-800 rounded-2xl px-5 py-4">
@@ -62,11 +62,18 @@ const PlayerProfile = () => {
             {initials(player.name)}
           </div>
           <div className="flex-1 min-w-0">
-            {player.position && (
-              <span className="text-accent text-xs font-bold uppercase tracking-wider border border-accent/40 rounded-sm px-3 py-1">
-                {player.position}
-              </span>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {player.detailedPosition && (
+                <span className="bg-accent text-black text-xs font-extrabold uppercase tracking-wider rounded-sm px-3 py-1">
+                  {player.detailedPosition} · {detailedLabel(player.detailedPosition)}
+                </span>
+              )}
+              {player.position && (
+                <span className="text-accent text-xs font-bold uppercase tracking-wider border border-accent/40 rounded-sm px-3 py-1">
+                  {player.position}
+                </span>
+              )}
+            </div>
             <h1 className="text-4xl md:text-5xl font-black text-white italic uppercase tracking-tighter mt-3 break-words">
               {player.name}
             </h1>

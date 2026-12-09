@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../api';
 import { isScout } from '../components/FavoriteButton';
-import { ageFrom, initials } from '../playerUtils';
+import { ageFrom, initials, positionShort } from '../playerUtils';
 
 // One shortlist entry with an editable private note.
 const ShortlistItem = ({ item, onRemove, onNoteSaved }) => {
@@ -49,7 +49,7 @@ const ShortlistItem = ({ item, onRemove, onNoteSaved }) => {
               {player.name}
             </Link>
             <p className="text-sm text-gray-400">
-              {[player.position, age !== null && `${age} yrs`, player.currentClub, player.nationality]
+              {[positionShort(player), age !== null && `${age} yrs`, player.currentClub, player.nationality]
                 .filter(Boolean)
                 .join(' · ') || 'No details yet'}
             </p>

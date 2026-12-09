@@ -1,1 +1,1 @@
-Add player profiles, club panel and scout shortlist
+New design, landing section and mobile menu

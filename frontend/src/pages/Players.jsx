@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../api';
-import { POSITIONS, ageFrom, initials } from '../playerUtils';
+import { POSITIONS, DETAILED_POSITIONS, ageFrom, initials, positionShort } from '../playerUtils';
 import FavoriteButton, { isScout } from '../components/FavoriteButton';
 
 const Players = () => {
   const [players, setPlayers] = useState([]);
   const [search, setSearch] = useState('');
   const [position, setPosition] = useState('');
+  const [detailed, setDetailed] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -30,13 +31,15 @@ const Players = () => {
     const timer = setTimeout(() => {
       setLoading(true);
       setError('');
-      API.get('/players', { params: { search: search || undefined, position: position || undefined } })
+      API.get('/players', {
+        params: { search: search || undefined, position: position || undefined, detailedPosition: detailed || undefined },
+      })
         .then((res) => setPlayers(res.data))
         .catch(() => setError("We couldn't load players. Please try again."))
         .finally(() => setLoading(false));
     }, 300);
     return () => clearTimeout(timer);
-  }, [search, position]);
+  }, [search, position, detailed]);
 
   return (
     <main className="max-w-6xl mx-auto">
@@ -65,12 +68,25 @@ const Players = () => {
         />
         <select
           value={position}
-          onChange={(e) => setPosition(e.target.value)}
+          onChange={(e) => {
+            setPosition(e.target.value);
+            setDetailed('');
+          }}
           className="bg-gray-900/40 border border-gray-800 p-3 rounded-xl text-white outline-none focus:border-accent text-sm"
         >
           <option value="">All positions</option>
           {POSITIONS.map((p) => (
             <option key={p} value={p}>{p}</option>
+          ))}
+        </select>
+        <select
+          value={detailed}
+          onChange={(e) => setDetailed(e.target.value)}
+          className="bg-gray-900/40 border border-gray-800 p-3 rounded-xl text-white outline-none focus:border-accent text-sm"
+        >
+          <option value="">All roles</option>
+          {DETAILED_POSITIONS.filter((d) => !position || d.group === position).map((d) => (
+            <option key={d.code} value={d.code}>{d.code} · {d.label}</option>
           ))}
         </select>
       </div>
@@ -99,7 +115,7 @@ const Players = () => {
                     {player.name}
                   </h3>
                   <p className="text-sm text-gray-400 truncate">
-                    {[player.position, age !== null && `${age} yrs`, player.currentClub].filter(Boolean).join(' · ') ||
+                    {[positionShort(player), age !== null && `${age} yrs`, player.currentClub].filter(Boolean).join(' · ') ||
                       'No details yet'}
                   </p>
                   <p className="text-xs text-gray-600 mt-1">

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../../api';
-import { ageFrom, initials } from '../../playerUtils';
+import { ageFrom, initials, positionShort } from '../../playerUtils';
 
 const MyPlayers = () => {
   const [players, setPlayers] = useState(null);
@@ -50,7 +50,7 @@ const MyPlayers = () => {
                     )}
                   </p>
                   <p className="text-sm text-gray-500">
-                    {[p.position, age !== null && `${age} yrs`, p.currentClub].filter(Boolean).join(' · ') || 'Profile incomplete'}
+                    {[positionShort(p), age !== null && `${age} yrs`, p.currentClub].filter(Boolean).join(' · ') || 'Profile incomplete'}
                     {' · '}
                     {p.videoCount} {p.videoCount === 1 ? 'video' : 'videos'}
                   </p>

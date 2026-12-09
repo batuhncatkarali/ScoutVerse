@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import API from '../api';
-import { POSITIONS, FEET, canEditPlayer } from '../playerUtils';
+import { POSITIONS, FEET, DETAILED_POSITIONS, canEditPlayer } from '../playerUtils';
 
 const EMPTY = {
   name: '',
   position: '',
+  detailedPosition: '',
   birthDate: '',
   nationality: '',
   currentClub: '',
@@ -44,6 +45,7 @@ const PlayerForm = () => {
         setForm({
           name: p.name || '',
           position: p.position || '',
+          detailedPosition: p.detailedPosition || '',
           birthDate: p.birthDate ? p.birthDate.slice(0, 10) : '',
           nationality: p.nationality || '',
           currentClub: p.currentClub || '',
@@ -58,6 +60,13 @@ const PlayerForm = () => {
   }, [id, isEdit]);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  // Picking a detailed position also sets the general one (e.g. LB -> Defender).
+  const onDetailedChange = (e) => {
+    const code = e.target.value;
+    const group = DETAILED_POSITIONS.find((d) => d.code === code)?.group;
+    setForm({ ...form, detailedPosition: code, position: group || form.position });
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -104,8 +113,27 @@ const PlayerForm = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
+              <label className={labelClass}>Detailed Position</label>
+              <select name="detailedPosition" value={form.detailedPosition} onChange={onDetailedChange} className={inputClass}>
+                <option value="">Select detailed position</option>
+                {POSITIONS.map((group) => (
+                  <optgroup key={group} label={group}>
+                    {DETAILED_POSITIONS.filter((d) => d.group === group).map((d) => (
+                      <option key={d.code} value={d.code}>{d.code} · {d.label}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </div>
+            <div>
               <label className={labelClass}>Position</label>
-              <select name="position" value={form.position} onChange={onChange} className={inputClass}>
+              <select
+                name="position"
+                value={form.position}
+                onChange={onChange}
+                disabled={!!form.detailedPosition}
+                className={`${inputClass} disabled:opacity-60`}
+              >
                 <option value="">Select position</option>
                 {POSITIONS.map((p) => <option key={p} value={p}>{p}</option>)}
               </select>

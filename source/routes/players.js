@@ -7,7 +7,7 @@ const auth = require('../middleware/auth');
 const requireRole = require('../middleware/requireRole');
 const { toPublicVideo, escapeRegex } = require('../utils/videoFeed');
 
-const { POSITIONS, FEET } = Player;
+const { POSITIONS, FEET, DETAILED_POSITIONS } = Player;
 
 // Validates and cleans the player fields sent by the form.
 function parsePlayerInput(body) {
@@ -16,10 +16,18 @@ function parsePlayerInput(body) {
   if (!name) return { error: 'Player name is required.' };
   data.name = name;
 
+  if (body.detailedPosition) {
+    if (!DETAILED_POSITIONS[body.detailedPosition]) return { error: 'Invalid detailed position.' };
+    data.detailedPosition = body.detailedPosition;
+  } else data.detailedPosition = undefined;
+
   if (body.position) {
     if (!POSITIONS.includes(body.position)) return { error: 'Invalid position.' };
     data.position = body.position;
   } else data.position = undefined;
+
+  // The general position always matches the detailed one (e.g. LB -> Defender).
+  if (data.detailedPosition) data.position = DETAILED_POSITIONS[data.detailedPosition];
 
   if (body.preferredFoot) {
     if (!FEET.includes(body.preferredFoot)) return { error: 'Invalid preferred foot.' };
@@ -73,6 +81,7 @@ router.get('/', async (req, res) => {
     const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
     if (search) filter.name = { $regex: escapeRegex(search), $options: 'i' };
     if (POSITIONS.includes(req.query.position)) filter.position = req.query.position;
+    if (DETAILED_POSITIONS[req.query.detailedPosition]) filter.detailedPosition = req.query.detailedPosition;
 
     const players = await Player.find(filter).sort({ name: 1 }).limit(200).lean();
 

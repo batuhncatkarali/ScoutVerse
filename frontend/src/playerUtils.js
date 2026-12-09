@@ -1,6 +1,30 @@
 export const POSITIONS = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward'];
 export const FEET = ['Right', 'Left', 'Both'];
 
+// Detailed positions, grouped by the general position they belong to.
+export const DETAILED_POSITIONS = [
+  { code: 'GK', label: 'Goalkeeper', group: 'Goalkeeper' },
+  { code: 'CB', label: 'Centre-back', group: 'Defender' },
+  { code: 'LB', label: 'Left-back', group: 'Defender' },
+  { code: 'RB', label: 'Right-back', group: 'Defender' },
+  { code: 'LWB', label: 'Left wing-back', group: 'Defender' },
+  { code: 'RWB', label: 'Right wing-back', group: 'Defender' },
+  { code: 'DM', label: 'Defensive midfielder', group: 'Midfielder' },
+  { code: 'CM', label: 'Central midfielder', group: 'Midfielder' },
+  { code: 'AM', label: 'Attacking midfielder', group: 'Midfielder' },
+  { code: 'LM', label: 'Left midfielder', group: 'Midfielder' },
+  { code: 'RM', label: 'Right midfielder', group: 'Midfielder' },
+  { code: 'LW', label: 'Left winger', group: 'Forward' },
+  { code: 'RW', label: 'Right winger', group: 'Forward' },
+  { code: 'CF', label: 'Centre-forward', group: 'Forward' },
+  { code: 'ST', label: 'Striker', group: 'Forward' },
+];
+
+export const detailedLabel = (code) => DETAILED_POSITIONS.find((d) => d.code === code)?.label || code;
+
+// Short text for cards: "LB" if known, otherwise the general position.
+export const positionShort = (player) => player.detailedPosition || player.position;
+
 // Age in full years from a birth date, or null if unknown.
 export function ageFrom(birthDate) {
   if (!birthDate) return null;
